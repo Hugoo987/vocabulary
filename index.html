@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>單字大挑戰 v35 · 形容詞・人物・副詞・動詞・警專</title>
+<title>單字大挑戰 v36 · 形容詞・人物・副詞・動詞・警專</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -381,6 +381,109 @@
   .study-known{ font-size:12px; color: var(--ink-soft); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   @media (prefers-reduced-motion: reduce){ .flash-inner{ transition:none; } }
   @media (hover: none){ .flash-tip .kbd-tip{ display:none; } }
+  /* ---- 遊戲區 ---- */
+  .mode-card.game{ background: #FFF0DB; }
+  .game-pick{ display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+  .game-opt{
+    border:2px solid var(--ink); border-radius:12px; background: var(--paper); color: var(--ink);
+    padding: 10px 6px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px;
+    font-size:14px; font-family:inherit;
+  }
+  .game-opt .gi{ font-size:28px; line-height:1.2; }
+  .game-opt.active{ background: var(--ink); color:#fff; box-shadow: 3px 3px 0 rgba(43,38,32,.25); }
+  .game-hud{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .game-title{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:17px; }
+  .game-stats{ font-size:13px; font-weight:700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .game-stats b{ color: var(--ink); font-size:15px; }
+  .game-stars{ font-size:34px; letter-spacing:4px; margin-top:4px; }
+  .game-review{ text-align:left; margin-top:10px; }
+  .game-review .hist-item{ align-items:center; }
+
+  /* 釣魚 */
+  .fish-prompt{ text-align:center; margin-bottom:10px; }
+  .fish-ask-label{ font-size:12px; color: var(--ink-soft); font-weight:700; }
+  .fish-ask{ font-size:24px; font-weight:800; line-height:1.35; margin:2px 0 8px; word-break:break-word; }
+  .fish-timer{ height:8px; background:#E8E1D0; border-radius:8px; overflow:hidden; }
+  .fish-timer > div{ height:100%; width:100%; background:#2E8B57; }
+  .fish-timer > div.low{ background: var(--bad); }
+  .pond{
+    position:relative; height: 330px; overflow:hidden; border:2px solid var(--ink); border-radius:16px;
+    background: linear-gradient(to bottom, #CDEBF7 0, #CDEBF7 38px, #7EC4E3 39px, #3E8FBF 100%);
+    touch-action: manipulation; user-select:none; -webkit-user-select:none;
+  }
+  .pond-boat{ position:absolute; top:3px; left:10px; font-size:26px; line-height:1; }
+  .fish-msg{
+    position:absolute; top:9px; left:48px; right:8px; text-align:center; font-weight:800; font-size:14px;
+    pointer-events:none; z-index:3; text-shadow: 0 1px 0 #fff;
+  }
+  .fish-msg.good{ color: var(--good); }
+  .fish-msg.bad{ color: var(--bad); }
+  .fish{
+    position:absolute; left:0; top:0; border:none; background:none; padding:0; margin:0; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:0; will-change: transform;
+    -webkit-tap-highlight-color: transparent; font-family:inherit; z-index:2;
+  }
+  .fish-body{ font-size:30px; line-height:1; display:inline-block; }
+  /* emoji 的魚頭朝左；往右游的魚要翻過來 */
+  .fish.right .fish-body{ transform: scaleX(-1); }
+  .fish-label{
+    background:#fff; color: var(--ink); border:2px solid var(--ink); border-radius:14px;
+    padding: 3px 10px; font-size:15px; font-weight:800; max-width: 170px; line-height:1.25;
+    white-space: normal; text-align:center;
+  }
+  .fish.wrong{ opacity:.45; cursor:default; }
+  .fish.wrong .fish-label{ background:#F9DADA; border-color: var(--bad); text-decoration: line-through; }
+  .fish.reveal .fish-label, .fish.caught .fish-label{ background:#D7EFDF; border-color: var(--good); }
+  .fish.reveal .fish-label{ box-shadow: 0 0 0 4px rgba(255,231,154,.95); }
+  .fish-line{ position:absolute; top:0; width:2px; background:#2B2620; z-index:1; transform: translateX(-1px); }
+
+  /* 配對翻牌 */
+  .match-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
+  @media (min-width: 560px){ .match-grid{ grid-template-columns: repeat(4, 1fr); } }
+  .match-card{
+    min-height: 78px; border:2px solid var(--ink); border-radius:12px; cursor:pointer; padding:6px;
+    background: #F4D9A8; color: var(--ink); font-family:inherit; display:flex; align-items:center; justify-content:center;
+    box-shadow: 3px 3px 0 rgba(43,38,32,.25); transition: transform .15s, background .15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .match-card .mc-back{ font-family:'Baloo 2',sans-serif; font-size:26px; font-weight:800; color: rgba(43,38,32,.45); }
+  .match-card .mc-face{ display:none; font-size:15px; font-weight:800; line-height:1.3; word-break:break-word; }
+  .match-card.en .mc-face{ font-family:'Baloo 2',sans-serif; font-size:17px; }
+  .match-card.open, .match-card.done{ background:#fff; transform: scale(1.03); }
+  .match-card.open .mc-back, .match-card.done .mc-back{ display:none; }
+  .match-card.open .mc-face, .match-card.done .mc-face{ display:block; }
+  .match-card.done{ background:#D7EFDF; border-color: var(--good); cursor:default; transform:none; box-shadow:none; }
+  .match-card.nope{ background:#F9DADA; border-color: var(--bad); }
+
+  /* 拼字 */
+  .spell-ask{ text-align:center; margin: 4px 0 14px; }
+  .spell-zh{ font-size:26px; font-weight:800; line-height:1.35; }
+  .spell-meta{ font-size:13px; color: var(--ink-soft); font-weight:700; margin-top:4px; display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; }
+  .spell-slots{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; min-height:46px; }
+  .slot{
+    width: 34px; height: 42px; border:none; border-bottom:3px solid var(--ink); background:#F3EDDF; border-radius:6px 6px 0 0;
+    font-family:'Baloo 2',sans-serif; font-size:24px; font-weight:800; color: var(--ink); padding:0; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .slot.fixed{ background:none; border-bottom-color: transparent; cursor:default; width:16px; }
+  .slot.fixed.space{ width:14px; }
+  .slot.ok{ color: var(--good); border-bottom-color: var(--good); background:#D7EFDF; }
+  .slot.bad{ color: var(--bad); border-bottom-color: var(--bad); background:#F9DADA; }
+  .slot.reveal{ color: var(--good); border-bottom-color: var(--good); }
+  .spell-msg{ text-align:center; min-height:22px; font-weight:800; font-size:15px; margin:10px 0 6px; }
+  .spell-msg.good{ color: var(--good); }
+  .spell-msg.bad{ color: var(--bad); }
+  .spell-tiles{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:14px; }
+  .tile{
+    width:46px; height:50px; border:2px solid var(--ink); border-radius:10px; background:#FFE9B8; color: var(--ink);
+    font-family:'Baloo 2',sans-serif; font-size:24px; font-weight:800; cursor:pointer; padding:0;
+    box-shadow: 3px 3px 0 rgba(43,38,32,.25);
+  }
+  .tile:disabled{ opacity:.2; box-shadow:none; cursor:default; }
+  .tile:active:not(:disabled){ transform: translate(2px,2px); box-shadow:none; }
+  .spell-tools{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  @media (max-width: 380px){ .slot{ width:28px; font-size:21px; } .tile{ width:42px; } }
+  @media (hover: none){ .kbd-tip-row{ display:none; } }
   .cat-tab[data-cat="adjectives3"]{ background: var(--numbers); }
   .cat-tab[data-cat="people"]{ background: var(--address); }
   .cat-tab[data-cat="adverbs3"]{ background: var(--time); }
@@ -704,10 +807,10 @@
 </head>
 <body>
 <div class="binder">
-  <div class="top-banner">✅ 這是最新版 v35 ｜ 其他形容詞・人物・其他副詞・其他動詞 ｜ 236 字 ＋ 警專 2724 字</div>
+  <div class="top-banner">✅ 這是最新版 v36 ｜ 其他形容詞・人物・其他副詞・其他動詞 ｜ 236 字 ＋ 警專 2724 字</div>
   <div class="masthead">
     <h1>單字大挑戰</h1>
-    <div class="sub">進階 800 單字 · 形容詞・人物・副詞・動詞 <span class="ver-badge">v35</span></div>
+    <div class="sub">進階 800 單字 · 形容詞・人物・副詞・動詞 <span class="ver-badge">v36</span></div>
   </div>
 
   <!-- BOOT：題庫是分開的檔案，載入完成前先顯示這張 -->
@@ -803,6 +906,14 @@
       </div>
     </div>
 
+    <div class="row-label">遊戲區</div>
+    <div class="mode-grid mode-grid-1">
+      <div class="mode-card game" id="modeGame">
+        <div class="icon">🎮</div>
+        <h3>單字遊戲</h3>
+        <p>釣魚・配對翻牌・拼字，玩錯題和警專單字</p>
+      </div>
+    </div>
     <div class="remind">
       <button class="mini-btn" id="remindToggleBtn">⏰ 設定每天提醒</button>
       <div class="remind-body hidden" id="remindBody">
@@ -1206,6 +1317,56 @@
         <div class="toc-list" id="tocList"></div>
       </div>
     </div>
+  </div>
+
+  <!-- GAME SETUP（遊戲區：先選單字範圍，再選遊戲） -->
+  <div class="card hidden" id="gameSetupScreen">
+    <div class="back-link" id="gameBackHint">← 返回選擇模式</div>
+    <div class="row-label" style="margin-top:0;">① 要複習哪些單字</div>
+    <div class="pill-row" id="gameSrcRow">
+      <div class="pill active" data-src="wrong">📌 我的錯題（<span id="gameWrongCount">0</span>）</div>
+      <div class="pill" data-src="police">🚔 警專單字</div>
+    </div>
+    <div id="gamePoliceBox" class="hidden">
+      <div class="row-label" style="display:flex; align-items:center; justify-content:space-between;">
+        <span>選擇警專組別（可複選）</span>
+        <span style="display:flex; gap:6px;">
+          <button class="mini-btn" id="gameAllBtn" type="button">全選</button>
+          <button class="mini-btn" id="gameNoneBtn" type="button">全部取消</button>
+        </span>
+      </div>
+      <div class="cat-grid" id="gameCatGrid"></div>
+    </div>
+
+    <div class="row-label">② 選一個遊戲</div>
+    <div class="game-pick" id="gamePickRow">
+      <button class="game-opt active" type="button" data-game="fish"><span class="gi">🎣</span><b>釣魚</b></button>
+      <button class="game-opt" type="button" data-game="match"><span class="gi">🧩</span><b>配對翻牌</b></button>
+      <button class="game-opt" type="button" data-game="spell"><span class="gi">🔤</span><b>拼字</b></button>
+    </div>
+    <div class="type-desc" id="gameDesc"></div>
+
+    <div id="gameDirBox">
+      <div class="row-label">題目</div>
+      <div class="pill-row" id="gameDirRow">
+        <div class="pill active" data-dir="zh">看中文，釣英文</div>
+        <div class="pill" data-dir="en">看英文，釣中文</div>
+      </div>
+    </div>
+
+    <button class="big-btn" id="gameStartBtn">開始遊戲</button>
+    <div class="hint" id="gamePoolHint"></div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="card hidden" id="gameScreen">
+    <div class="back-link" id="gameExit">← 結束遊戲</div>
+    <div class="game-hud">
+      <span class="game-title" id="gameTitle"></span>
+      <span class="game-stats" id="gameStats"></span>
+    </div>
+    <div id="gameStage"></div>
+    <div class="flash-done hidden" id="gameDone"></div>
   </div>
 
   <!-- QUIZ SCREEN -->
@@ -1657,6 +1818,8 @@ const setupScreen = document.getElementById('setupScreen');
 const policeSetupScreen = document.getElementById('policeSetupScreen');
 const policeStudySetupScreen = document.getElementById('policeStudySetupScreen');
 const flashScreen = document.getElementById('flashScreen');
+const gameSetupScreen = document.getElementById('gameSetupScreen');
+const gameScreen = document.getElementById('gameScreen');
 const examConfirmScreen = document.getElementById('examConfirmScreen');
 const reviewSetupScreen = document.getElementById('reviewSetupScreen');
 const quizScreen = document.getElementById('quizScreen');
@@ -1671,6 +1834,7 @@ const BACK_LINK_OF = {
   policeSetupScreen:'backHint4', policeStudySetupScreen:'backHintStudy', flashScreen:'flashExit',
   wordListScreen:'wlBackHint', articleListScreen:'artBackHint', articleScreen:'artQuitHint',
   grammarListScreen:'gmBackHint', grammarCardScreen:'gmCardBack', grammarQuizScreen:'gmQuitHint',
+  gameSetupScreen:'gameBackHint', gameScreen:'gameExit',
   quizScreen:'quitHint', resultScreen:'resultBackLink', reportScreen:'reportBackBtn'
 };
 let navTrap = false;   // 已經放了一筆「返回時留在網站裡」的歷史紀錄
@@ -1702,11 +1866,14 @@ function showScreen(el){
   binder.classList.toggle('wide', el === articleScreen);
   // Answering, reading and the score sheet get the compact header.
   binder.classList.toggle('focus',
-    el === quizScreen || el === articleScreen || el === resultScreen || el === grammarQuizScreen || el === flashScreen);
+    el === quizScreen || el === articleScreen || el === resultScreen || el === grammarQuizScreen || el === flashScreen
+    || el === gameScreen);
+  // 離開遊戲畫面就停掉遊戲（魚不能在背景一直游、計時器不能在別的畫面跳出來）
+  if(el !== gameScreen && !gameScreen.classList.contains('hidden')) gameStop();
   [bootScreen, roleScreen, modeScreen, reportScreen, wordListScreen, articleListScreen, articleScreen,
    grammarListScreen, grammarCardScreen, grammarQuizScreen,
    setupScreen, examConfirmScreen, reviewSetupScreen, policeSetupScreen, policeStudySetupScreen, flashScreen,
-   quizScreen, resultScreen]
+   gameSetupScreen, gameScreen, quizScreen, resultScreen]
     .forEach(s=>s.classList.add('hidden'));
   el.classList.remove('hidden');
   // Switching screens keeps the old scroll position otherwise: tap 錯題重練 at
@@ -3825,6 +3992,8 @@ function renderPoliceUnits(){
   // 測驗：預設全選；單字卡：預設都不勾，讓學生挑一組來背，不要一次翻兩千多張
   buildPoliceGrid(document.getElementById('policeCatGrid'), selectedPoliceCats, true, updatePolicePoolHint);
   buildPoliceGrid(document.getElementById('studyCatGrid'), selectedStudyCats, false, updateStudyPoolHint);
+  // 遊戲區：也是預設都不勾
+  buildPoliceGrid(document.getElementById('gameCatGrid'), selectedGameCats, false, updateGamePoolHint);
   const total = policeAllPool().length;
   const wc = document.getElementById('policeWordCount');
   const uc = document.getElementById('policeUnitCount');
@@ -3836,6 +4005,7 @@ function renderPoliceUnits(){
     if(card) card.classList.toggle('hidden', total === 0);
   });
   updatePolicePoolHint();
+  updateGamePoolHint();
   updateStudyPoolHint();
 }
 
@@ -4173,6 +4343,523 @@ document.querySelectorAll('#retryCountRow .pill').forEach(p=>{
 // ---------------- Pronunciation ----------------
 // Uses the browser's built-in speech engine: no network, no account, no cost,
 // and it keeps working offline. Older browsers simply don't get the buttons.
+// ---------------- 遊戲區 ----------------
+// 用遊戲複習單字：釣魚、配對翻牌、拼字。字的來源只有兩種：我的錯題、警專單字。
+// 遊戲跟單字卡一樣是練習用的：不計分、不寫測驗紀錄、不改錯題紀錄 —— 點錯魚
+// 不會讓錯題變多，碰運氣釣對也不會把錯題扣掉（扣錯題要靠「錯題重練」）。
+const GAME_INFO = {
+  fish:  { icon:'🎣', name:'釣魚', n:10,
+    desc:'魚身上寫著答案，在時間內點對的那一條魚。點錯或時間到會少一顆愛心，三顆用完就結束。' },
+  match: { icon:'🧩', name:'配對翻牌', n:6,
+    desc:'牌都蓋著，一次翻兩張，英文和它的中文配成一對就會留下來。翻越少次就配完越厲害。' },
+  spell: { icon:'🔤', name:'拼字', n:10,
+    desc:'看中文，依序點字母把單字拼出來。可以按 🔊 聽發音，卡住了按 💡 看下一個字母。' }
+};
+const FISH_TIME = 15;          // 每一題幾秒
+const FISH_HEARTS = 3;
+const FISH_EMOJI = ['🐟','🐠','🐡','🐟'];
+let gameSrc = 'wrong', gameKind = 'fish', gameDir = 'zh';
+const selectedGameCats = new Set();
+const game = { kind:null, words:[], i:0, score:0, got:0, hearts:FISH_HEARTS, missed:[], hints:0, tries:0,
+  startAt:0, raf:0, timers:[], running:false, q:null, fish:[], open:[], matched:0, lock:false, sp:null };
+
+// 拼字只出「全部是英文字母」的字：片語的空格、連字號照樣顯示在格子裡，
+// 但 Mr. 這種有句點的、或長到手機一排放不下的字母方塊就不出。
+function spellable(w){
+  const s = String(w.en || '');
+  const letters = s.replace(/[^A-Za-z]/g, '').length;
+  return /^[A-Za-z][A-Za-z '\-]*[A-Za-z]$/.test(s) && letters >= 2 && letters <= 14;
+}
+function gameSourceWords(){
+  const list = gameSrc === 'wrong' ? retrainable() : policePool(selectedGameCats);
+  const seen = new Set();
+  return list.filter(w => !seen.has(w.en) && seen.add(w.en));
+}
+function gameWordsFor(kind){
+  const ws = gameSourceWords();
+  return kind === 'spell' ? ws.filter(spellable) : ws;
+}
+// 干擾選項（釣魚的其他魚）：錯題從所有教過的字找，警專從選的組別找，
+// 實際挑法跟測驗一樣交給 makeQuestion（警專會挑同詞性、不會兩個都對）
+function gameDistractorPool(){
+  return gameSrc === 'wrong' ? retrainPool() : policePool(selectedGameCats);
+}
+// 配對翻牌的字不能有兩個意思相同的，否則 tidy 的中文配 neat 也說得通
+function pickMatchWords(pool, n){
+  const chosen = [];
+  for(const w of weightedSample(pool, pool.length)){
+    if(chosen.length >= n) break;
+    if(chosen.some(c => c.en === w.en || c.zh === w.zh || meaningClash(c, w))) continue;
+    chosen.push(w);
+  }
+  return chosen;
+}
+function gameRoundWords(kind){
+  const pool = gameWordsFor(kind);
+  if(kind === 'match') return pickMatchWords(pool, GAME_INFO.match.n);
+  // 錯越多次的字越容易抽到
+  return weightedSample(pool, Math.min(GAME_INFO[kind].n, pool.length));
+}
+
+function updateGamePoolHint(){
+  const hint = document.getElementById('gamePoolHint');
+  const btn = document.getElementById('gameStartBtn');
+  if(!hint || !btn) return;
+  const wrongN = retrainable().length;
+  document.getElementById('gameWrongCount').textContent = wrongN;
+  document.getElementById('gamePoliceBox').classList.toggle('hidden', gameSrc !== 'police');
+  document.getElementById('gameDirBox').classList.toggle('hidden', gameKind !== 'fish');
+  document.getElementById('gameDesc').textContent = GAME_INFO[gameKind].desc;
+  const all = gameSourceWords();
+  const ws = gameWordsFor(gameKind);
+  const need = gameKind === 'match' ? 2 : 1;
+  let msg, ok = false;
+  if(gameSrc === 'wrong' && wrongN === 0) msg = '目前沒有錯題。先去做幾次測驗，或改選「警專單字」。';
+  else if(gameSrc === 'police' && selectedGameCats.size === 0) msg = '請先選一組警專單字';
+  else if(ws.length < need) msg = gameKind === 'spell'
+    ? '這些都是片語或有符號的字，沒辦法玩拼字，換一個遊戲或多選幾組'
+    : '字太少了，多選幾組再玩';
+  else {
+    ok = true;
+    const round = gameKind === 'match'
+      ? Math.min(GAME_INFO.match.n, pickMatchWords(ws, GAME_INFO.match.n).length) + ' 對牌'
+      : Math.min(GAME_INFO[gameKind].n, ws.length) + ' 題';
+    msg = `${gameSrc === 'wrong' ? '錯題' : `選了 ${selectedGameCats.size} 組`}共 ${all.length} 個字，這一局 ${round}`;
+    if(gameKind === 'spell' && ws.length < all.length) msg += `（片語和有符號的 ${all.length - ws.length} 個字不出拼字）`;
+  }
+  hint.textContent = msg;
+  btn.disabled = !ok;
+}
+
+function pickPill(rowId, attr, onPick){
+  document.querySelectorAll(`#${rowId} [data-${attr}]`).forEach(p=> p.addEventListener('click', ()=>{
+    document.querySelectorAll(`#${rowId} [data-${attr}]`).forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    onPick(p.dataset[attr]);
+    updateGamePoolHint();
+  }));
+}
+pickPill('gameSrcRow', 'src', v => gameSrc = v);
+pickPill('gamePickRow', 'game', v => gameKind = v);
+pickPill('gameDirRow', 'dir', v => gameDir = v);
+document.getElementById('gameAllBtn').addEventListener('click', ()=>
+  setAllInGrid(document.getElementById('gameCatGrid'), selectedGameCats, true, updateGamePoolHint));
+document.getElementById('gameNoneBtn').addEventListener('click', ()=>
+  setAllInGrid(document.getElementById('gameCatGrid'), selectedGameCats, false, updateGamePoolHint));
+document.getElementById('modeGame').addEventListener('click', ()=>{
+  updateGamePoolHint();
+  showScreen(gameSetupScreen);
+});
+document.getElementById('gameBackHint').addEventListener('click', ()=> showScreen(modeScreen));
+document.getElementById('gameStartBtn').addEventListener('click', ()=> startGame());
+document.getElementById('gameExit').addEventListener('click', ()=>{
+  gameStop();
+  updateGamePoolHint();
+  showScreen(gameSetupScreen);
+});
+
+function gameLater(fn, ms){ game.timers.push(setTimeout(fn, ms)); }
+function gameStop(){
+  game.running = false;
+  if(game.raf) cancelAnimationFrame(game.raf);
+  game.raf = 0;
+  game.timers.forEach(clearTimeout);
+  game.timers = [];
+}
+function gameHud(){
+  const n = game.words.length;
+  let s = '';
+  if(game.kind === 'fish'){
+    s = `第 ${Math.min(game.i + 1, n)} / ${n} 題　`
+      + '❤️'.repeat(Math.max(0, game.hearts)) + '🤍'.repeat(FISH_HEARTS - Math.max(0, game.hearts))
+      + `　<b>${game.score}</b> 分`;
+  } else if(game.kind === 'match'){
+    s = `配對 ${game.matched} / ${n}　翻了 ${game.tries} 次`;
+  } else {
+    s = `第 ${Math.min(game.i + 1, n)} / ${n} 題　拼對 ${game.got}`;
+  }
+  document.getElementById('gameStats').innerHTML = s;
+}
+
+function startGame(){
+  gameStop();
+  const kind = gameKind;
+  const words = gameRoundWords(kind);
+  if(!words.length) return;
+  Object.assign(game, { kind, words, i:0, score:0, got:0, hearts:FISH_HEARTS, missed:[], hints:0, tries:0,
+    startAt: Date.now(), q:null, fish:[], open:[], matched:0, lock:false, sp:null, running:true });
+  const info = GAME_INFO[kind];
+  document.getElementById('gameTitle').textContent = `${info.icon} ${info.name}`;
+  document.getElementById('gameStage').classList.remove('hidden');
+  document.getElementById('gameDone').classList.add('hidden');
+  showScreen(gameScreen);
+  if(kind === 'fish') fishStart();
+  else if(kind === 'match') matchStart();
+  else spellStart();
+  gameHud();
+}
+function gameMiss(w){ if(!game.missed.includes(w)) game.missed.push(w); }
+
+// ---- 🎣 釣魚 ----
+function fishStart(){
+  document.getElementById('gameStage').innerHTML =
+    `<div class="fish-prompt"><div class="fish-ask-label" id="fishAskLabel"></div>`
+    + `<div class="fish-ask" id="fishAsk"></div>`
+    + `<div class="fish-timer"><div id="fishTimer"></div></div></div>`
+    + `<div class="pond" id="pond"><div class="pond-boat">🚣</div><div class="fish-msg" id="fishMsg"></div></div>`;
+  fishQuestion();
+  let last = performance.now();
+  const loop = now=>{
+    if(!game.running) return;
+    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));   // 切到背景再回來不會一次跳很遠
+    last = now;
+    fishTick(dt);
+    game.raf = requestAnimationFrame(loop);
+  };
+  game.raf = requestAnimationFrame(loop);
+}
+function fishQuestion(){
+  const w = game.words[game.i];
+  const q = makeQuestion(w, gameDir === 'zh' ? 'zh2en' : 'en2zh', gameDistractorPool());
+  game.q = { w, q, left: FISH_TIME, locked:false };
+  document.getElementById('fishAskLabel').textContent = gameDir === 'zh' ? '釣起這個意思的英文' : '釣起這個字的中文';
+  document.getElementById('fishAsk').innerHTML = gameDir === 'zh'
+    ? esc(w.zh) : `${esc(w.en)} ${sayBtn(w.en, true)}`;
+  document.getElementById('fishMsg').textContent = '';
+  const pond = document.getElementById('pond');
+  pond.querySelectorAll('.fish, .fish-line').forEach(el => el.remove());
+  const W = pond.clientWidth;
+  const speed = Math.min(1.6, Math.max(0.8, W / 360));
+  const lanes = shuffle([0, 1, 2, 3]);
+  game.fish = q.options.map((opt, k)=>{
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'fish';
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    el.classList.toggle('right', dir > 0);
+    el.innerHTML = `<span class="fish-body">${FISH_EMOJI[k % FISH_EMOJI.length]}</span><span class="fish-label">${esc(opt)}</span>`;
+    if(opt === q.correctText) el.dataset.ok = '1';
+    pond.appendChild(el);
+    const fw = el.offsetWidth;
+    const f = { el, w: fw, y: 56 + lanes[k] * 66, v: dir * (26 + Math.random() * 24) * speed,
+      x: Math.random() * Math.max(1, W - fw), ok: opt === q.correctText, wrong:false, caught:false, line:null };
+    el.style.transform = `translate(${f.x}px, ${f.y}px)`;
+    el.addEventListener('click', ()=> fishTap(f));
+    return f;
+  });
+  gameHud();
+}
+function fishTick(dt){
+  const g = game.q;
+  const pond = document.getElementById('pond');
+  if(!g || !pond) return;
+  const W = pond.clientWidth;
+  game.fish.forEach(f=>{
+    if(f.caught){
+      // 被釣起來：往上拉、釣線跟著縮短
+      f.y -= 300 * dt;
+      f.el.style.opacity = Math.max(0, Math.min(1, (f.y + 30) / 60));
+      if(f.line) f.line.style.height = Math.max(0, f.y + 10) + 'px';
+    } else {
+      // 碰到池邊就轉頭往回游：游出畫面再從另一邊出來的話，字會被切掉一半
+      f.x += f.v * dt;
+      if(f.v > 0 && f.x > W - f.w){ f.x = Math.max(0, W - f.w); f.v = -f.v; f.el.classList.remove('right'); }
+      else if(f.v < 0 && f.x < 0){ f.x = 0; f.v = -f.v; f.el.classList.add('right'); }
+    }
+    f.el.style.transform = `translate(${f.x}px, ${f.y}px)`;
+  });
+  if(!g.locked){
+    g.left -= dt;
+    const bar = document.getElementById('fishTimer');
+    if(bar){
+      bar.style.width = Math.max(0, g.left / FISH_TIME * 100) + '%';
+      bar.classList.toggle('low', g.left < 5);
+    }
+    if(g.left <= 0) fishTimeout();
+  }
+}
+function fishLoseHeart(){
+  game.hearts -= 1;
+  gameMiss(game.q.w);
+  gameHud();
+}
+function fishReveal(){
+  game.fish.forEach(f => { if(f.ok) f.el.classList.add('reveal'); });
+}
+function fishTap(f){
+  const g = game.q;
+  if(!g || g.locked || f.wrong || f.caught || !game.running) return;
+  const msg = document.getElementById('fishMsg');
+  if(f.ok){
+    g.locked = true;
+    f.caught = true;
+    f.el.classList.add('caught');
+    const line = document.createElement('div');
+    line.className = 'fish-line';
+    line.style.left = (f.x + f.w / 2) + 'px';
+    line.style.height = (f.y + 10) + 'px';
+    document.getElementById('pond').appendChild(line);
+    f.line = line;
+    const bonus = Math.ceil(Math.max(0, g.left));
+    game.score += 10 + bonus;
+    if(!game.missed.includes(g.w)) game.got += 1;
+    msg.textContent = `🎉 釣到了！+${10 + bonus}`;
+    msg.className = 'fish-msg good';
+    speak(g.w.en);
+    gameHud();
+    gameLater(fishNext, 1000);
+  } else {
+    f.wrong = true;
+    f.el.classList.add('wrong');
+    msg.textContent = '😵 不是這條！';
+    msg.className = 'fish-msg bad';
+    fishLoseHeart();
+    if(game.hearts <= 0){
+      g.locked = true;
+      fishReveal();
+      msg.textContent = `💔 愛心用完了，答案是 ${gameDir === 'zh' ? g.w.en : g.w.zh}`;
+      gameLater(gameFinish, 1800);
+    }
+  }
+}
+function fishTimeout(){
+  const g = game.q;
+  g.locked = true;
+  fishReveal();
+  fishLoseHeart();
+  const msg = document.getElementById('fishMsg');
+  msg.textContent = `⏰ 時間到！答案是 ${gameDir === 'zh' ? g.w.en : g.w.zh}`;
+  msg.className = 'fish-msg bad';
+  gameLater(game.hearts > 0 ? fishNext : gameFinish, 1800);
+}
+function fishNext(){
+  game.i += 1;
+  if(game.i >= game.words.length) gameFinish();
+  else fishQuestion();
+}
+
+// ---- 🧩 配對翻牌 ----
+function matchStart(){
+  const cards = shuffle(game.words.flatMap((w, k)=>[
+    { k, side:'en', text: w.en }, { k, side:'zh', text: w.zh }]));
+  const stage = document.getElementById('gameStage');
+  stage.innerHTML = `<div class="match-grid" id="matchGrid"></div>`
+    + `<div class="flash-tip">一次翻兩張：英文和它的中文是一對</div>`;
+  const grid = document.getElementById('matchGrid');
+  cards.forEach(c=>{
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'match-card ' + c.side;
+    el.dataset.k = c.k;
+    el.dataset.side = c.side;
+    el.innerHTML = `<span class="mc-back">?</span><span class="mc-face">${esc(c.text)}</span>`;
+    el.addEventListener('click', ()=> matchFlip(el, c));
+    grid.appendChild(el);
+  });
+}
+function matchFlip(el, c){
+  if(!game.running || game.lock || el.classList.contains('open') || el.classList.contains('done')) return;
+  el.classList.add('open');
+  if(c.side === 'en') speak(c.text);
+  game.open.push({ el, c });
+  if(game.open.length < 2) return;
+  game.tries += 1;
+  const [a, b] = game.open;
+  game.open = [];
+  if(a.c.k === b.c.k){
+    a.el.classList.add('done'); b.el.classList.add('done');
+    game.matched += 1;
+    if(game.matched === game.words.length) gameLater(gameFinish, 700);
+  } else {
+    game.lock = true;
+    a.el.classList.add('nope'); b.el.classList.add('nope');
+    gameLater(()=>{
+      [a.el, b.el].forEach(x => x.classList.remove('open', 'nope'));
+      game.lock = false;
+    }, 950);
+  }
+  gameHud();
+}
+
+// ---- 🔤 拼字 ----
+function spellStart(){
+  document.getElementById('gameStage').innerHTML =
+    `<div class="spell-ask"><div class="spell-zh" id="spellZh"></div><div class="spell-meta" id="spellMeta"></div></div>`
+    + `<div class="spell-slots" id="spellSlots"></div>`
+    + `<div class="spell-msg" id="spellMsg"></div>`
+    + `<div class="spell-tiles" id="spellTiles"></div>`
+    + `<div class="spell-tools"><button class="flash-btn" id="spellBack" type="button">⌫ 退一格</button>`
+    + `<button class="flash-btn" id="spellHint" type="button">💡 提示</button></div>`
+    + `<div class="flash-tip kbd-tip-row">鍵盤也可以直接打字、Backspace 退一格</div>`;
+  document.getElementById('spellBack').addEventListener('click', ()=> spellUndo());
+  document.getElementById('spellHint').addEventListener('click', spellHint);
+  spellQuestion();
+}
+const isLetter = ch => /[A-Za-z]/.test(ch);
+function spellQuestion(){
+  const w = game.words[game.i];
+  const chars = [...String(w.en)];
+  const letters = chars.filter(isLetter);
+  let order = shuffle(letters.map((ch, id)=>({ ch, id, used:false })));
+  // 洗出來剛好是正確順序就再洗，最多試幾次（像 "aa" 這種怎麼洗都一樣就算了）
+  for(let t = 0; t < 6 && order.map(x=>x.ch).join('') === letters.join(''); t++) order = shuffle(order);
+  game.sp = { w, chars, tiles: order, filled: chars.map(()=> null), wrong:0, locked:false, hinted:false };
+  document.getElementById('spellZh').textContent = w.zh;
+  document.getElementById('spellMeta').innerHTML =
+    (w.pos && POS_LABEL[w.pos] ? `<span class="flash-pos">${POS_LABEL[w.pos]}</span> ` : '')
+    + `${letters.length} 個字母 ${sayBtn(w.en, true)}`;
+  const msg = document.getElementById('spellMsg');
+  msg.textContent = ''; msg.className = 'spell-msg';
+  spellRender();
+  gameHud();
+}
+function spellRender(state){
+  const sp = game.sp;
+  const slots = document.getElementById('spellSlots');
+  slots.innerHTML = sp.chars.map((ch, i)=>{
+    if(!isLetter(ch)) return `<span class="slot fixed${ch === ' ' ? ' space' : ''}">${ch === ' ' ? '' : esc(ch)}</span>`;
+    const t = sp.filled[i];
+    return `<button class="slot${t ? ' on' : ''}${state ? ' ' + state : ''}" type="button" data-i="${i}">${t ? esc(t.ch) : ''}</button>`;
+  }).join('');
+  slots.querySelectorAll('button.slot').forEach(b => b.addEventListener('click', ()=> spellUndo(Number(b.dataset.i))));
+  const tiles = document.getElementById('spellTiles');
+  tiles.innerHTML = sp.tiles.map((t, k)=>
+    `<button class="tile" type="button" data-k="${k}"${t.used ? ' disabled' : ''}>${esc(t.ch)}</button>`).join('');
+  tiles.querySelectorAll('.tile').forEach(b => b.addEventListener('click', ()=> spellPut(sp.tiles[Number(b.dataset.k)])));
+}
+function spellNextSlot(){
+  const sp = game.sp;
+  return sp.chars.findIndex((ch, i)=> isLetter(ch) && !sp.filled[i]);
+}
+function spellPut(tile){
+  const sp = game.sp;
+  if(!game.running || !sp || sp.locked || !tile || tile.used) return;
+  const i = spellNextSlot();
+  if(i < 0) return;
+  sp.filled[i] = tile; tile.used = true;
+  spellRender();
+  if(spellNextSlot() < 0) spellCheck();
+}
+// 點某一格：那一格的字母放回去；沒指定就退最後一格
+function spellUndo(i){
+  const sp = game.sp;
+  if(!game.running || !sp || sp.locked) return;
+  if(i === undefined){
+    for(let j = sp.chars.length - 1; j >= 0; j--) if(sp.filled[j]){ i = j; break; }
+  }
+  if(i === undefined || !sp.filled[i]) return;
+  sp.filled[i].used = false;
+  sp.filled[i] = null;
+  spellRender();
+}
+function spellHint(){
+  const sp = game.sp;
+  if(!game.running || !sp || sp.locked) return;
+  // 從第一個「空的或放錯的」格子開始清掉，把正確的字母放進去
+  const j = sp.chars.findIndex((ch, i)=> isLetter(ch) && (!sp.filled[i] || sp.filled[i].ch !== ch));
+  if(j < 0) return;
+  for(let i = j; i < sp.chars.length; i++){
+    if(sp.filled[i]){ sp.filled[i].used = false; sp.filled[i] = null; }
+  }
+  const t = sp.tiles.find(x => !x.used && x.ch === sp.chars[j]);
+  if(!t) return;
+  sp.filled[j] = t; t.used = true;
+  sp.hinted = true;
+  game.hints += 1;
+  spellRender();
+  if(spellNextSlot() < 0) spellCheck();
+}
+function spellCheck(){
+  const sp = game.sp;
+  const guess = sp.chars.map((ch, i)=> isLetter(ch) ? sp.filled[i].ch : ch).join('');
+  const msg = document.getElementById('spellMsg');
+  if(guess === sp.w.en){
+    sp.locked = true;
+    if(!sp.wrong) game.got += 1;
+    if(sp.wrong || sp.hinted) gameMiss(sp.w);
+    msg.textContent = '✅ 拼對了！'; msg.className = 'spell-msg good';
+    spellRender('ok');
+    speak(sp.w.en);
+    gameHud();
+    gameLater(spellNext, 1100);
+    return;
+  }
+  sp.wrong += 1;
+  gameMiss(sp.w);
+  spellRender('bad');
+  if(sp.wrong >= 2){
+    // 錯兩次就公布答案，換下一題，不要卡在同一個字
+    sp.locked = true;
+    sp.chars.forEach((ch, i)=>{ if(isLetter(ch)) sp.filled[i] = { ch }; });
+    msg.textContent = `答案是 ${sp.w.en}`; msg.className = 'spell-msg bad';
+    gameLater(()=> spellRender('reveal'), 500);
+    gameLater(spellNext, 2000);
+  } else {
+    msg.textContent = '不對喔，再拼一次'; msg.className = 'spell-msg bad';
+    sp.locked = true;
+    gameLater(()=>{
+      sp.tiles.forEach(t => t.used = false);
+      sp.filled = sp.chars.map(()=> null);
+      sp.locked = false;
+      spellRender();
+    }, 800);
+  }
+}
+function spellNext(){
+  game.i += 1;
+  if(game.i >= game.words.length) gameFinish();
+  else spellQuestion();
+}
+document.addEventListener('keydown', ev=>{
+  if(gameScreen.classList.contains('hidden') || game.kind !== 'spell' || !game.running || !game.sp) return;
+  if(ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if(ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
+  if(ev.key === 'Backspace'){ ev.preventDefault(); spellUndo(); return; }
+  if(ev.key.length === 1 && isLetter(ev.key)){
+    const sp = game.sp;
+    const t = sp.tiles.find(x => !x.used && x.ch === ev.key)
+           || sp.tiles.find(x => !x.used && x.ch.toLowerCase() === ev.key.toLowerCase());
+    if(t){ ev.preventDefault(); spellPut(t); }
+  }
+});
+
+// ---- 結算 ----
+function gameFinish(){
+  gameStop();
+  const n = game.words.length;
+  let big, sub, ratio;
+  if(game.kind === 'fish'){
+    big = `釣到 ${game.got} / ${n} 條`;
+    sub = `得分 ${game.score}` + (game.hearts <= 0 ? '・愛心用完了' : '');
+    ratio = game.got / n;
+  } else if(game.kind === 'match'){
+    const secs = Math.round((Date.now() - game.startAt) / 1000);
+    big = `${n} 對全部配完！`;
+    sub = `翻了 ${game.tries} 次・用了 ${secs} 秒`;
+    ratio = game.tries <= n + 2 ? 1 : game.tries <= n * 2 ? 0.7 : 0.3;
+  } else {
+    big = `拼對 ${game.got} / ${n} 個`;
+    sub = game.hints ? `用了 ${game.hints} 次提示` : '沒有用提示 👍';
+    ratio = game.got / n;
+  }
+  const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
+  const review = game.kind === 'match' ? game.words : game.missed;
+  const reviewTitle = game.kind === 'match' ? '這一局的單字' : (review.length ? '要再看看的字' : '');
+  const box = document.getElementById('gameDone');
+  box.innerHTML = `<div class="game-stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>`
+    + `<div class="big">${big}</div><p>${sub}</p>`
+    + (review.length ? `<div class="game-review"><div class="row-label" style="margin-top:4px">${reviewTitle}</div>`
+      + review.map(w => `<div class="hist-item"><div class="left"><b>${esc(w.en)}</b><span class="zh">${esc(w.zh)}</span></div>${sayBtn(w.en, true)}</div>`).join('')
+      + `</div>` : (game.kind === 'match' ? '' : '<p>全部一次就答對！</p>'))
+    + `<button class="big-btn" id="gameAgain" type="button">再玩一局</button>`
+    + `<button class="big-btn" id="gameBackSetup" type="button" style="background:var(--paper);color:var(--ink)">換遊戲或換單字</button>`;
+  document.getElementById('gameStage').classList.add('hidden');
+  box.classList.remove('hidden');
+  document.getElementById('gameAgain').addEventListener('click', ()=> startGame());
+  document.getElementById('gameBackSetup').addEventListener('click', ()=>{ updateGamePoolHint(); showScreen(gameSetupScreen); });
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+
 function ttsOK(){
   try{
     return typeof window.speechSynthesis !== 'undefined'

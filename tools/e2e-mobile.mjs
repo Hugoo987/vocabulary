@@ -38,8 +38,9 @@ const home = await page.evaluate(()=>({
 check(home.cardH > 0 && home.cardH <= 110, `模式卡不再是整頁大海報（每張 ${home.cardH}px，原本 ~180px）`);
 check(home.titleLines > 0 && home.titleLines <= 30, `卡片標題排成一行，不會一個字一行（標題高 ${home.titleLines}px）`);
 // 門檻放寬到 1200：CI（有真的 Google 字型）量到 996，本機（字型被擋）量到 764，
-// 這一項要擋的是「被推到一千五百 px 以外」那種，不是 200px 的字型差異
-check(home.panelTop < 1200, `錯題面板不用捲太久就看得到（y=${home.panelTop}）`);
+// 這一項要擋的是「被推到一千五百 px 以外」那種，不是 200px 的字型差異。
+// v36 主頁多了「遊戲區」一張卡（約 120px，說明已縮成一行），門檻跟著調到 1300。
+check(home.panelTop < 1300, `錯題面板不用捲太久就看得到（y=${home.panelTop}）`);
 check(home.overflow <= 0, '沒有左右橫向捲動');
 const btnH = await page.evaluate(()=>
   Math.min(...[...document.querySelectorAll('.mini-btn')].filter(b=>b.offsetParent)

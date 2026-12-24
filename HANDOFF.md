@@ -118,6 +118,16 @@
 - 端對端測試都要等 `window.__bankReady === true` 再操作
 - 部署只會上傳 `index.html`、`bank/`、`reminders/` 三樣（見 pages.yml）
 
+### 遊戲區（v36 新增）
+- 主頁「遊戲區 → 單字遊戲」，只給學生（在 `#studentModes` 裡，老師看不到）
+- 先選字的來源：**我的錯題**（`retrainable()`，跟錯題重練同一批字）或**警專單字**（選組別，預設都不勾）
+- 三個遊戲：🎣 釣魚（一局 10 題、每題 15 秒、3 顆愛心，干擾選項用 `makeQuestion` 產生）、
+  🧩 配對翻牌（6 對，挑字時用 `meaningClash` 排除意思重疊的字）、
+  🔤 拼字（一局 10 題，只出純字母的字，片語的空格照樣顯示；錯兩次公布答案）
+- **遊戲不計分**：不寫錯題、不寫作答紀錄、不加熱力圖（跟單字卡一樣），e2e 會檢查紀錄完全沒變
+- 離開遊戲畫面時 `showScreen()` 會呼叫 `gameStop()`，停掉動畫與計時器
+- 測試：`tools/e2e-game.mjs`
+
 ### 文法・片語（v19 新增）
 - 內容：`data/grammar.json` →『npm run build』打包進 bank/，網頁啟動時載入成 `GRAMMAR_DATA`
 - 結構：`grammar[]`（id/title/sub/point/tips/examples/questions）與
