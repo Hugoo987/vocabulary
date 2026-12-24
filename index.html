@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>單字大挑戰 v37 · 形容詞・人物・副詞・動詞・警專</title>
+<title>單字大挑戰 v38 · 形容詞・人物・副詞・動詞・警專</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -381,222 +381,336 @@
   .study-known{ font-size:12px; color: var(--ink-soft); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   @media (prefers-reduced-motion: reduce){ .flash-inner{ transition:none; } }
   @media (hover: none){ .flash-tip .kbd-tip{ display:none; } }
-  /* ---- 遊戲區 ---- */
-  .mode-card.game{ background: linear-gradient(135deg, #FFF0DB, #FFE1E6); }
-  .game-pick{ display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
-  .game-opt{
-    position:relative; border:2px solid var(--ink); border-radius:14px; color: var(--ink);
-    padding: 10px 6px 8px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:1px;
-    font-size:14px; font-family:inherit; box-shadow: 3px 3px 0 rgba(43,38,32,.18);
-    transition: transform .12s, box-shadow .12s;
+  /* ---- 遊戲區：特勤訓練（深色 HUD 風格，只在遊戲區） ---- */
+  .mode-card.game{
+    background: linear-gradient(135deg, #0B1625, #12304A); color:#D7E3F1; border-color:#0B1625;
+    box-shadow: inset 0 0 0 1px rgba(63,224,255,.35);
   }
-  .game-opt.g-fish{ background: linear-gradient(160deg, #DFF3FB, #B9E2F4); }
-  .game-opt.g-match{ background: linear-gradient(160deg, #FFF1D6, #FBD9A5); }
-  .game-opt.g-spell{ background: linear-gradient(160deg, #E4F5E6, #BFE5C6); }
-  .game-opt .gi{ font-size:30px; line-height:1.2; transition: transform .2s; }
-  .game-opt small{ font-size:11px; color: var(--ink-soft); font-weight:700; }
-  .game-opt .gbest{ font-size:10.5px; font-weight:700; color:#8a5a00; min-height:14px; }
-  .game-opt.active{ outline: 3px solid var(--ink); outline-offset: 2px; transform: translateY(-2px); box-shadow: 4px 6px 0 rgba(43,38,32,.25); }
-  .game-opt.active .gi{ transform: scale(1.15) rotate(-6deg); }
-  .game-hud{ display:flex; align-items:center; gap:8px; margin-bottom:6px; }
-  .game-title{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:17px; white-space:nowrap; }
-  .game-stats{ margin-left:auto; display:flex; gap:10px; align-items:center; font-size:13px; font-weight:700; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space:nowrap; }
-  .game-stats b{ color: var(--ink); font-size:15px; }
-  .game-stats .hearts{ letter-spacing:1px; display:inline-block; }
-  .game-stats .hearts .lost{ opacity:.55; }
-  .game-sound{ border:2px solid var(--ink); background: var(--paper); border-radius:50%; width:34px; height:34px; font-size:15px; cursor:pointer; padding:0; flex:none; }
-  .game-hud2{ display:flex; align-items:center; gap:8px; min-height:20px; margin-bottom:10px; }
+  .mode-card.game h3{ color:#3FE0FF; letter-spacing:1px; }
+  .mode-card.game p{ color:#9FB3CA; }
+  body.ops-mode{
+    background: radial-gradient(900px 500px at 50% -10%, #133152 0%, rgba(19,49,82,0) 70%),
+      repeating-linear-gradient(0deg, rgba(63,224,255,.035) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(90deg, rgba(63,224,255,.035) 0 1px, transparent 1px 32px), #060D18;
+  }
+  body.ops-mode .masthead{ border-bottom-color:#1F3550; }
+  body.ops-mode .masthead h1{ color:#D7E3F1; }
+  body.ops-mode .masthead .sub{ color:#7F93AB; }
+  .ops{
+    --o-cyan:#3FE0FF; --o-amber:#FFB020; --o-red:#FF4D5E; --o-green:#3DFFA2;
+    --o-text:#D7E3F1; --o-dim:#7F93AB; --o-line:#1F3550; --o-panel:#0E1B2C;
+    --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Roboto Mono', monospace;
+  }
+  .card.ops{
+    position:relative; background:#0A1524; color: var(--o-text); border:1.5px solid var(--o-line);
+    box-shadow: 0 0 0 1px rgba(63,224,255,.06), 0 24px 60px rgba(0,0,0,.55);
+  }
+  .card.ops::before, .card.ops::after{ content:''; position:absolute; width:18px; height:18px; pointer-events:none; }
+  .card.ops::before{ top:-2px; left:-2px; border-top:2px solid var(--o-cyan); border-left:2px solid var(--o-cyan); border-radius:14px 0 0 0; }
+  .card.ops::after{ bottom:-2px; right:-2px; border-bottom:2px solid var(--o-cyan); border-right:2px solid var(--o-cyan); border-radius:0 0 14px 0; }
+  .ops .back-link{ color: var(--o-dim); }
+  .ops .dim{ color: var(--o-dim); font-weight:400; }
+  .ops .small{ font-size:12px; }
+  .ops .pill{ background: transparent; color: var(--o-text); border:1.5px solid #2A4566; }
+  .ops .pill.active{ background: rgba(63,224,255,.12); border-color: var(--o-cyan); color: var(--o-cyan); box-shadow: inset 0 0 14px rgba(63,224,255,.18); }
+  .ops .mini-btn{ background: transparent; color: var(--o-text); border-color:#2A4566; }
+  .ops .big-btn{
+    background: linear-gradient(90deg, #14B8E6, #3FE0FF); color:#03101C; font-family:inherit; font-weight:900;
+    letter-spacing:3px; box-shadow: 0 0 22px rgba(63,224,255,.35); border-radius:8px;
+  }
+  .ops .big-btn:disabled{ background:#16263A; color:#4D6580; box-shadow:none; }
+  .ops .big-btn.ghost{ background: transparent; color: var(--o-cyan); border:1.5px solid #2A4566; box-shadow:none; }
+  .ops .hint{ color: var(--o-dim); }
+  .ops .cat-group-head{ color: var(--o-text); }
+  .ops .cat-group-head .grp-meta{ color: var(--o-dim); }
+  .ops .cat-tab{ border-color: rgba(0,0,0,.4); }
+  .ops .hist-item{ border-bottom: 1px dashed var(--o-line); }
+  .ops .hist-item .zh{ color: var(--o-dim); }
+  .ops .say-btn{ background:#10233A; border-color:#2A4566; color: var(--o-text); }
+  .ops .flash-pos{ color: var(--o-dim); border-color:#2A4566; }
+  .ops .flash-tip{ color: var(--o-dim); }
+  .ops-tag{ font-family: var(--mono); font-size:12px; letter-spacing:2px; color: var(--o-cyan); margin-bottom:10px; }
+  .ops-tag span{ color: var(--o-dim); }
+  .ops-label{ font-family: var(--mono); font-size:11.5px; letter-spacing:1.5px; color: var(--o-cyan); margin:18px 0 8px; font-weight:700; }
+  .ops-sub{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; margin:12px 0 8px; color: var(--o-text); }
+  .ops-desc{ font-size:12.5px; color: var(--o-dim); line-height:1.7; margin-top:8px; }
+  .ops-panel{ background: var(--o-panel); border:1px solid var(--o-line); border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .ops-btn{ border:1.5px solid #2A4566; background:#0E1B2C; color: var(--o-text); border-radius:8px; padding:11px 8px; font-weight:800; font-size:14px; cursor:pointer; font-family:inherit; }
+  .ops-btn:active{ transform: translateY(1px); }
+
+  /* 警階卡 */
+  .rank-card{ display:flex; align-items:center; gap:12px; background: linear-gradient(120deg, #0F2238, #0B1828); border:1px solid #24486C; border-radius:12px; padding:10px 12px; }
+  .badge-svg{ width:44px; height:52px; display:block; filter: drop-shadow(0 0 8px rgba(63,224,255,.35)); }
+  .rank-info{ flex:1; min-width:0; }
+  .rank-name{ font-size:17px; font-weight:900; display:flex; align-items:baseline; gap:8px; }
+  .rank-lv{ font-family: var(--mono); font-size:11px; color: var(--o-amber); letter-spacing:1px; }
+  .xp-bar{ height:7px; background:#14263B; border-radius:7px; overflow:hidden; margin:6px 0 4px; border:1px solid #1F3A57; }
+  .xp-bar > div{ height:100%; background: linear-gradient(90deg, var(--o-amber), #FFD46B); box-shadow: 0 0 10px rgba(255,176,32,.6); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+  .rank-next{ font-size:11.5px; color: var(--o-dim); display:flex; justify-content:space-between; gap:8px; }
+  .rank-next span{ font-family: var(--mono); }
+  /* 每日任務 */
+  .daily{ display:flex; align-items:center; gap:8px; font-size:13px; padding:5px 0; border-top:1px dashed var(--o-line); }
+  .daily:first-of-type{ border-top:none; }
+  .daily .chk{ width:16px; height:16px; border:1.5px solid #2A4566; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; font-size:11px; flex:none; }
+  .daily .dtext{ flex:1; }
+  .daily .dprog{ font-family: var(--mono); font-size:12px; color: var(--o-amber); }
+  .daily.done .chk{ background: var(--o-green); border-color: var(--o-green); color:#03101C; }
+  .daily.done .dtext{ color: var(--o-dim); text-decoration: line-through; }
+  .daily.done .dprog{ color: var(--o-green); }
+  /* 任務卡 */
+  .mission-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  .mission{
+    position:relative; overflow:hidden; text-align:left; cursor:pointer; font-family:inherit; color: var(--o-text);
+    background: linear-gradient(160deg, #0F2034, #0A1524); border:1.5px solid #22405F; border-radius:10px;
+    padding:10px 10px 9px; display:grid; grid-template-columns: 34px 1fr; column-gap:10px; row-gap:1px; align-items:center;
+    transition: border-color .15s, box-shadow .15s, transform .12s;
+  }
+  .mission:active{ transform: scale(.98); }
+  .mission .m-icon{ grid-row: 1 / span 3; width:34px; height:34px; }
+  .m-svg{ width:34px; height:34px; fill:none; stroke: var(--o-dim); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition: stroke .15s; }
+  .mission .m-code{ position:absolute; top:6px; right:8px; font-family: var(--mono); font-size:10px; color: var(--o-dim); letter-spacing:1px; }
+  .mission b{ font-size:15px; }
+  .mission small{ font-size:11px; color: var(--o-dim); }
+  .mission .m-best{ font-family: var(--mono); font-size:11px; color: var(--o-amber); min-height:14px; }
+  .mission.active{ border-color: var(--o-cyan); background: linear-gradient(160deg, #10304A, #0B1A2B); box-shadow: 0 0 0 1px var(--o-cyan), 0 0 20px rgba(63,224,255,.22); }
+  .mission.active .m-svg{ stroke: var(--o-cyan); filter: drop-shadow(0 0 6px rgba(63,224,255,.7)); }
+  .mission.active::after{ content:''; position:absolute; inset:0; background: linear-gradient(100deg, transparent 30%, rgba(63,224,255,.12) 50%, transparent 70%); animation: sweep 2.6s linear infinite; pointer-events:none; }
+  @keyframes sweep{ from{ transform: translateX(-100%); } to{ transform: translateX(100%); } }
+  /* 排行榜 */
+  .ops-board{ list-style:none; margin:0; padding:0; }
+  .ops-board li{ display:grid; grid-template-columns: 34px 1fr 26px 44px; align-items:center; gap:6px; padding:5px 0; border-top:1px dashed var(--o-line); font-family: var(--mono); font-size:13px; }
+  .ops-board li:first-child{ border-top:none; }
+  .ops-board li:first-child .bscore{ color: var(--o-amber); }
+  .bpos{ color: var(--o-dim); }
+  .bscore{ font-weight:800; }
+  .bdate{ color: var(--o-dim); font-size:11px; text-align:right; }
+  .bgrade{ text-align:center; font-weight:900; border-radius:4px; font-size:12px; }
+  .g-S{ color:#FFD46B; } .g-A{ color:#3DFFA2; } .g-B{ color:#3FE0FF; } .g-C{ color:#9FB3CA; }
+
+  /* 遊戲 HUD */
+  .game-hud{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .game-title{ font-weight:900; font-size:16px; white-space:nowrap; display:flex; align-items:center; gap:8px; }
+  .gt-code{ font-family: var(--mono); font-size:10.5px; color:#03101C; background: var(--o-cyan); padding:2px 6px; border-radius:4px; letter-spacing:1px; }
+  .game-stats{ margin-left:auto; display:flex; gap:12px; align-items:center; font-family: var(--mono); font-size:13px; white-space:nowrap; }
+  .game-stats small{ color: var(--o-dim); }
+  .game-stats .pts{ font-size:18px; font-weight:800; color: var(--o-amber); text-shadow: 0 0 10px rgba(255,176,32,.45); }
+  .shields{ display:inline-flex; gap:3px; }
+  .shields i{ width:9px; height:16px; border:1.5px solid #2A4566; border-radius:2px; transform: skewX(-12deg); }
+  .shields i.on{ background: var(--o-cyan); border-color: var(--o-cyan); box-shadow: 0 0 8px rgba(63,224,255,.7); }
+  .game-sound{ border:1.5px solid #2A4566; background:#0E1B2C; border-radius:8px; width:34px; height:32px; font-size:14px; cursor:pointer; padding:0; flex:none; }
+  .game-hud2{ display:flex; align-items:center; gap:8px; min-height:18px; margin-bottom:10px; }
   .game-dots{ display:flex; gap:4px; flex-wrap:wrap; }
-  .gdot{ width:12px; height:12px; border-radius:50%; background:#E8E1D0; border:1.5px solid rgba(43,38,32,.25); transition: transform .2s, background .2s; }
-  .gdot.cur{ border-color: var(--ink); transform: scale(1.25); background:#fff; }
-  .gdot.ok{ background:#2E8B57; border-color:#2E8B57; }
-  .gdot.meh{ background:#F2B632; border-color:#c98f0f; }
-  .gdot.bad{ background:#C1272D; border-color:#C1272D; }
-  .game-combo{ margin-left:auto; font-weight:800; font-size:13px; color:#D9480F; white-space:nowrap; }
-  .float-fx{ position:absolute; z-index:6; pointer-events:none; font-weight:800; animation: fxUp 1s ease-out forwards; white-space:nowrap; }
-  .float-fx.pts{ font-family:'Baloo 2',sans-serif; font-size:20px; color:#F2B632; -webkit-text-stroke: 1px #2B2620; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
-  .float-fx.splash{ font-size:24px; animation-name: fxSplash; }
-  .float-fx.spark{ font-size:24px; }
-  @keyframes fxUp{ from{ transform: translateY(0) scale(.7); opacity:0; } 15%{ opacity:1; transform: translateY(-6px) scale(1.15); } to{ transform: translateY(-46px) scale(1); opacity:0; } }
-  @keyframes fxSplash{ from{ transform: scale(.4); opacity:1; } to{ transform: scale(1.5) translateY(-10px); opacity:0; } }
-  .pop-in{ animation: popIn .32s cubic-bezier(.2,1.6,.4,1); }
-  @keyframes popIn{ from{ transform: scale(.7); opacity:.2; } to{ transform: scale(1); opacity:1; } }
-  .shake{ animation: shake .38s; }
+  .gdot{ width:16px; height:6px; border-radius:2px; background:#16283D; transition: background .2s, box-shadow .2s; }
+  .gdot.cur{ background:#2A4566; box-shadow: 0 0 0 1px var(--o-cyan); }
+  .gdot.ok{ background: var(--o-green); box-shadow: 0 0 6px rgba(61,255,162,.6); }
+  .gdot.meh{ background: var(--o-amber); }
+  .gdot.bad{ background: var(--o-red); }
+  .game-combo{ margin-left:auto; font-family: var(--mono); font-size:12px; font-weight:800; color: var(--o-amber); letter-spacing:1px; white-space:nowrap; }
+  .game-combo b{ margin-left:6px; color:#03101C; background: var(--o-amber); padding:1px 6px; border-radius:4px; }
+  .timebar{ height:6px; background:#14263B; border-radius:6px; overflow:hidden; flex:1; }
+  .timebar > div{ height:100%; width:100%; background: linear-gradient(90deg, #14B8E6, var(--o-cyan)); box-shadow: 0 0 10px rgba(63,224,255,.6); }
+  .timebar > div.low{ background: linear-gradient(90deg, #C1273A, var(--o-red)); box-shadow: 0 0 10px rgba(255,77,94,.7); animation: blink .45s infinite alternate; }
+  @keyframes blink{ to{ opacity:.5; } }
+  .float-fx{ position:absolute; z-index:6; pointer-events:none; font-family: var(--mono); font-weight:900; white-space:nowrap; animation: fxUp 1s ease-out forwards; }
+  .float-fx.pts{ font-size:18px; color: var(--o-amber); text-shadow: 0 0 10px rgba(255,176,32,.8); }
+  .float-fx.penalty{ font-size:16px; color: var(--o-red); text-shadow: 0 0 10px rgba(255,77,94,.8); }
+  @keyframes fxUp{ from{ transform: translateY(0) scale(.7); opacity:0; } 15%{ opacity:1; transform: translateY(-6px) scale(1.15); } to{ transform: translateY(-44px); opacity:0; } }
+  .glitch-in{ animation: glitchIn .3s steps(3); }
+  @keyframes glitchIn{ 0%{ opacity:0; transform: translateX(-6px); filter: hue-rotate(90deg); } 50%{ opacity:1; transform: translateX(4px); } 100%{ transform:none; filter:none; } }
+  .shake{ animation: shake .35s; }
   @keyframes shake{ 0%,100%{ translate:0; } 20%{ translate:-6px; } 40%{ translate:6px; } 60%{ translate:-4px; } 80%{ translate:3px; } }
+  .alarm{ animation: alarm .45s; }
+  @keyframes alarm{ 0%{ box-shadow: inset 0 0 0 2px var(--o-red), inset 0 0 40px rgba(255,77,94,.5); } 100%{ box-shadow: inset 0 0 0 0 transparent; } }
+  .flash-good{ animation: flashGood .4s; }
+  @keyframes flashGood{ 0%{ box-shadow: inset 0 0 0 2px var(--o-green), inset 0 0 40px rgba(61,255,162,.35); } 100%{ box-shadow: inset 0 0 0 0 transparent; } }
+  .ops-count{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:9; pointer-events:none;
+    font-family: var(--mono); font-size:68px; font-weight:900; color: var(--o-cyan);
+    text-shadow: 0 0 24px rgba(63,224,255,.9); background: rgba(6,13,24,.45);
+  }
+  .ops-count.pulse{ animation: countPulse .42s ease-out; }
+  @keyframes countPulse{ from{ transform: scale(1.7); opacity:0; } 40%{ opacity:1; } to{ transform: scale(1); } }
+  .hud-prompt{ text-align:center; margin-bottom:10px; }
+  .hp-label{ font-family: var(--mono); font-size:11px; color: var(--o-dim); letter-spacing:1px; }
+  .hp-word{ font-size:25px; font-weight:900; line-height:1.35; margin:3px 0 8px; display:inline-flex; align-items:center; gap:6px; word-break:break-word; text-shadow: 0 0 14px rgba(63,224,255,.35); }
 
-  /* 釣魚 */
-  .fish-prompt{ text-align:center; margin-bottom:10px; }
-  .fish-ask-label{ font-size:12px; color: var(--ink-soft); font-weight:700; }
-  .fish-ask{ font-size:25px; font-weight:800; line-height:1.35; margin:2px 0 8px; word-break:break-word; display:inline-flex; align-items:center; gap:6px; }
-  .fish-timer{ height:9px; background:#E8E1D0; border-radius:9px; overflow:hidden; border:1.5px solid rgba(43,38,32,.2); }
-  .fish-timer > div{ height:100%; width:100%; background: linear-gradient(90deg, #2E8B57, #6CC28C); border-radius:9px; }
-  .fish-timer > div.low{ background: linear-gradient(90deg, #C1272D, #F06A5F); animation: blink .5s infinite alternate; }
-  @keyframes blink{ to{ opacity:.55; } }
-  .pond{
-    position:relative; height: 352px; overflow:hidden; border:2px solid var(--ink); border-radius:18px;
-    background: linear-gradient(to bottom, #8FD0EC 46px, #5BAED6 120px, #2F7FB3 260px, #1E5E8E 100%);
-    touch-action: manipulation; user-select:none; -webkit-user-select:none; box-shadow: inset 0 -20px 40px rgba(0,30,60,.25);
+  /* M-01 靶場 */
+  .range{
+    position:relative; height:340px; overflow:hidden; border:1.5px solid #24486C; border-radius:12px; cursor: crosshair;
+    background: radial-gradient(ellipse at 50% 120%, #12304A 0%, #08121F 70%); touch-action: manipulation; user-select:none; -webkit-user-select:none;
   }
-  .pond-sky{ position:absolute; left:0; right:0; top:0; height:46px; background: linear-gradient(to bottom, #CDEEFF, #EEF9FF); overflow:hidden; }
-  .pond-sun{ position:absolute; right:14px; top:7px; width:26px; height:26px; border-radius:50%; background: radial-gradient(circle, #FFE27A 55%, #FFC93C); box-shadow: 0 0 0 5px rgba(255,214,90,.3), 0 0 18px rgba(255,200,60,.6); }
-  .cloud{ position:absolute; height:12px; border-radius:12px; background:#fff; opacity:.95; animation: drift 38s linear infinite; }
-  .cloud::before, .cloud::after{ content:''; position:absolute; background:#fff; border-radius:50%; }
-  .cloud::before{ width:16px; height:16px; left:7px; top:-8px; }
-  .cloud::after{ width:12px; height:12px; left:18px; top:-5px; }
-  .cloud.c1{ width:40px; top:20px; left:30%; }
-  .cloud.c2{ width:30px; top:12px; left:72%; animation-duration: 52s; animation-delay:-20s; }
-  @keyframes drift{ from{ transform: translateX(0); } 50%{ transform: translateX(-60px); } to{ transform: translateX(0); } }
-  .pond-wave{
-    position:absolute; left:0; right:0; top:40px; height:12px; z-index:1;
-    background: radial-gradient(circle at 10px 0, transparent 9px, #8FD0EC 10px) 0 0 / 20px 12px repeat-x;
-    animation: wave 3s linear infinite;
+  .rg-grid{ position:absolute; inset:0; background:
+    repeating-linear-gradient(0deg, rgba(63,224,255,.06) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(63,224,255,.06) 0 1px, transparent 1px 28px); pointer-events:none; }
+  .rg-rail{ position:absolute; left:0; right:0; height:3px; background: linear-gradient(90deg, transparent, #24486C 10%, #24486C 90%, transparent); pointer-events:none; }
+  .rg-msg{ position:absolute; top:6px; left:8px; right:8px; text-align:center; font-family: var(--mono); font-weight:900; font-size:13px; letter-spacing:1px; z-index:5; pointer-events:none; }
+  .rg-msg.good{ color: var(--o-green); text-shadow: 0 0 10px rgba(61,255,162,.7); }
+  .rg-msg.bad{ color: var(--o-red); text-shadow: 0 0 10px rgba(255,77,94,.7); }
+  .rg-target{
+    position:absolute; left:0; top:0; border:none; background:none; padding:0; margin:0; cursor: crosshair; z-index:2;
+    font-family:inherit; will-change: transform; -webkit-tap-highlight-color: transparent; perspective: 300px;
   }
-  @keyframes wave{ to{ background-position: 20px 0; } }
-  .pond-light{ position:absolute; inset:46px 0 0 0; background: repeating-linear-gradient(105deg, rgba(255,255,255,.07) 0 18px, transparent 18px 60px); pointer-events:none; }
-  .pond-floor{ position:absolute; left:0; right:0; bottom:0; height:26px; background: linear-gradient(to bottom, #E9D49A, #CDB070); border-top:2px solid rgba(43,38,32,.25); }
-  .weed{ position:absolute; bottom:12px; font-size:26px; transform-origin: 50% 100%; animation: sway 3.2s ease-in-out infinite alternate; }
-  .rock{ position:absolute; bottom:4px; font-size:18px; }
-  @keyframes sway{ from{ transform: rotate(-8deg); } to{ transform: rotate(8deg); } }
-  .bubble{ position:absolute; bottom:24px; width:8px; height:8px; border-radius:50%; border:1.5px solid rgba(255,255,255,.75); background: rgba(255,255,255,.15); animation: rise 6s linear infinite; }
-  @keyframes rise{ from{ transform: translateY(0); opacity:0; } 10%{ opacity:1; } 90%{ opacity:.8; } to{ transform: translateY(-270px) translateX(8px); opacity:0; } }
-  .pond-rig{ position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; overflow:visible; }
-  .boat-bob{ animation: bob 2.6s ease-in-out infinite; }
-  @keyframes bob{ 0%,100%{ transform: translateY(0) rotate(0); } 50%{ transform: translateY(2px) rotate(1deg); } }
-  .fish-msg{
-    position:absolute; top:10px; left:96px; right:44px; text-align:center; font-weight:800; font-size:14px;
-    pointer-events:none; z-index:5; text-shadow: 0 1px 0 #fff, 0 0 6px #fff;
+  .t-wrap{ display:flex; flex-direction:column; align-items:center; gap:2px; transform-origin: 50% 100%; transition: transform .35s ease-in, opacity .35s; }
+  .t-face{
+    position:relative; width:44px; height:44px; border-radius:50%; border:2px solid #0A1524;
+    background: radial-gradient(circle, #FF4D5E 0 16%, #F4F1E8 17% 33%, #1B2A3A 34% 50%, #F4F1E8 51% 67%, #1B2A3A 68% 84%, #F4F1E8 85%);
+    box-shadow: 0 0 0 2px #3A5878, 0 4px 10px rgba(0,0,0,.5);
   }
-  .fish-msg.good{ color: #1f6e43; }
-  .fish-msg.bad{ color: var(--bad); }
-  .pond-count{
-    position:absolute; inset:46px 0 0 0; display:flex; align-items:center; justify-content:center; z-index:7;
-    font-family:'Baloo 2',sans-serif; font-size:64px; font-weight:800; color:#fff; pointer-events:none;
-    -webkit-text-stroke: 2px #2B2620; text-shadow: 0 4px 0 rgba(0,0,0,.3);
+  .t-label{
+    background:#0E1B2C; color: var(--o-text); border:1.5px solid #3A5878; border-radius:6px;
+    padding:2px 9px; font-size:15px; font-weight:800; max-width:170px; line-height:1.25; white-space:normal; text-align:center;
   }
-  .pond-count.pulse{ animation: countPulse .45s ease-out; }
-  @keyframes countPulse{ from{ transform: scale(1.8); opacity:0; } 40%{ opacity:1; } to{ transform: scale(1); } }
-  .fish{
-    position:absolute; left:0; top:0; border:none; background:none; padding:0; margin:0; cursor:pointer;
-    display:flex; flex-direction:column; align-items:center; gap:0; will-change: transform;
-    -webkit-tap-highlight-color: transparent; font-family:inherit; z-index:2;
-  }
-  .fish.enter{ animation: fishIn .45s ease-out; }
-  @keyframes fishIn{ from{ opacity:0; } to{ opacity:1; } }
-  .fish-body{ font-size:32px; line-height:1; display:inline-block; filter: drop-shadow(0 3px 0 rgba(0,0,0,.18)); }
-  .fish-wiggle{ display:inline-block; animation: wiggle .5s ease-in-out infinite alternate; }
-  @keyframes wiggle{ from{ transform: rotate(-7deg); } to{ transform: rotate(7deg); } }
-  /* emoji 的魚頭朝左；往右游的魚要翻過來 */
-  .fish.right .fish-body{ transform: scaleX(-1); }
-  .fish-label{
-    background:#fff; color: var(--ink); border:2px solid var(--ink); border-radius:14px;
-    padding: 3px 10px; font-size:15px; font-weight:800; max-width: 170px; line-height:1.25;
-    white-space: normal; text-align:center; box-shadow: 0 3px 0 rgba(0,0,0,.2);
-  }
-  .fish:active:not(.wrong) .fish-label{ transform: scale(.95); }
-  .fish.wrong{ opacity:.4; cursor:default; }
-  .fish.wrong .fish-label{ background:#F9DADA; border-color: var(--bad); text-decoration: line-through; }
-  .fish.reveal .fish-label, .fish.caught .fish-label{ background:#D7EFDF; border-color: var(--good); }
-  .fish.reveal .fish-label{ animation: glow .6s ease-in-out infinite alternate; }
-  @keyframes glow{ from{ box-shadow: 0 0 0 3px rgba(255,231,154,.9); } to{ box-shadow: 0 0 0 8px rgba(255,231,154,.5); } }
+  .t-hole{ position:absolute; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#05080D; box-shadow: 0 0 0 2px rgba(0,0,0,.35), 0 0 0 4px rgba(255,255,255,.25); }
+  .rg-target.hit .t-wrap{ transform: rotateX(78deg); opacity:.15; }
+  .rg-target.hit .t-label{ border-color: var(--o-green); color: var(--o-green); }
+  .rg-target.wrong{ opacity:.35; cursor:default; }
+  .rg-target.wrong .t-label{ border-color: var(--o-red); color: var(--o-red); text-decoration: line-through; }
+  .rg-target.reveal .t-label{ border-color: var(--o-green); color: var(--o-green); animation: glow .55s ease-in-out infinite alternate; }
+  @keyframes glow{ from{ box-shadow: 0 0 0 2px rgba(61,255,162,.6); } to{ box-shadow: 0 0 0 6px rgba(61,255,162,.15); } }
+  .rg-impact{ position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; border:2px solid #FFD46B; z-index:4; pointer-events:none; animation: impact .45s ease-out forwards; }
+  .rg-impact.good{ border-color: var(--o-green); }
+  @keyframes impact{ from{ transform: scale(.3); opacity:1; box-shadow: 0 0 12px #FFD46B; } to{ transform: scale(3.2); opacity:0; } }
 
-  /* 配對翻牌 */
-  .match-grid{ position:relative; display:grid; grid-template-columns: repeat(3, 1fr); gap:9px; }
-  @media (min-width: 560px){ .match-grid{ grid-template-columns: repeat(4, 1fr); } }
-  .match-card{
-    position:relative; min-height: 82px; border:none; background:none; padding:0; cursor:pointer;
-    perspective: 700px; font-family:inherit; color: var(--ink); -webkit-tap-highlight-color: transparent;
+  /* M-02 閃電判斷 */
+  .bz-top{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .bz-time{ font-family: var(--mono); font-size:30px; font-weight:900; color: var(--o-cyan); min-width:46px; text-align:center; text-shadow: 0 0 12px rgba(63,224,255,.6); }
+  .bz-time.low{ color: var(--o-red); text-shadow: 0 0 12px rgba(255,77,94,.7); }
+  .bz-zone{ position:relative; height:250px; border:1.5px solid #24486C; border-radius:12px; overflow:hidden;
+    background: radial-gradient(ellipse at 50% 0%, #12304A 0%, #08121F 75%); touch-action: pan-y; }
+  .bz-side{ position:absolute; top:12px; font-family: var(--mono); font-weight:900; font-size:13px; color:#2A4566; transition: color .15s; }
+  .bz-side.left{ left:10px; } .bz-side.right{ right:10px; }
+  .bz-zone[data-lean="left"] .bz-side.left{ color: var(--o-red); }
+  .bz-zone[data-lean="right"] .bz-side.right{ color: var(--o-green); }
+  .bz-card{
+    position:absolute; left:50%; top:50%; width:72%; max-width:300px; margin-left:-36%; transform-origin: 50% 120%;
+    translate: 0 -50%; background: linear-gradient(160deg, #13283F, #0C1A2B); border:1.5px solid #3A5878; border-radius:14px;
+    padding:14px 12px; text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,.5); cursor: grab; user-select:none; touch-action: pan-y;
+    transition: transform .25s, opacity .25s;
   }
-  .match-card.deal{ animation: deal .4s backwards cubic-bezier(.2,1.4,.4,1); }
-  @keyframes deal{ from{ transform: translateY(18px) scale(.6); opacity:0; } }
-  .mc-inner{ position:absolute; inset:0; transition: transform .38s cubic-bezier(.3,1.3,.5,1); transform-style: preserve-3d; }
-  .match-card.open .mc-inner, .match-card.done .mc-inner{ transform: rotateY(180deg); }
-  .mc-face{
-    position:absolute; inset:0; border:2px solid var(--ink); border-radius:12px; backface-visibility:hidden; -webkit-backface-visibility:hidden;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px; box-shadow: 3px 3px 0 rgba(43,38,32,.22);
-  }
-  .mc-back{
-    background: repeating-linear-gradient(45deg, #F2B632 0 8px, #F5C65A 8px 16px);
-  }
-  .mc-logo{
-    width:34px; height:34px; border-radius:50%; background:#fff; border:2px solid var(--ink);
-    display:flex; align-items:center; justify-content:center; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:20px;
-  }
-  .mc-front{ transform: rotateY(180deg); background:#fff; gap:2px; }
-  .mc-front small{ position:absolute; top:4px; left:7px; font-size:10px; font-weight:800; color: var(--ink-soft); }
-  .match-card.en .mc-front{ background:#EEF5FF; }
-  .match-card.zh .mc-front{ background:#FFF6E8; }
-  .mc-text{ font-size:15px; font-weight:800; line-height:1.3; word-break:break-word; text-align:center; }
-  .match-card.en .mc-text{ font-family:'Baloo 2',sans-serif; font-size:17px; }
-  .match-card.done .mc-front{ background:#D7EFDF; border-color: var(--good); box-shadow:none; }
-  .match-card.done{ cursor:default; animation: matched .45s ease-out; }
-  .match-card.done .mc-front::after{ content:'✓'; position:absolute; top:2px; right:7px; color: var(--good); font-weight:800; }
-  @keyframes matched{ 50%{ transform: scale(1.1); } }
-  .match-card.nope .mc-front{ background:#F9DADA; border-color: var(--bad); }
-  .match-card.nope{ animation: shake .38s; }
+  @media (min-width: 420px){ .bz-card{ margin-left:-150px; width:300px; } }
+  .bz-card.drag{ transition:none; cursor: grabbing; }
+  .bz-card.enter{ animation: bzIn .22s ease-out; }
+  @keyframes bzIn{ from{ opacity:0; scale:.85; } }
+  .bz-card.fly-right{ transform: translateX(160%) rotate(18deg); opacity:0; }
+  .bz-card.fly-left{ transform: translateX(-160%) rotate(-18deg); opacity:0; }
+  .bz-card.good{ border-color: var(--o-green); }
+  .bz-card.bad{ border-color: var(--o-red); }
+  .bz-tag{ font-family: var(--mono); font-size:10px; color: var(--o-dim); letter-spacing:1px; }
+  .bz-en{ font-family: var(--mono); font-size:26px; font-weight:900; margin:6px 0 2px; color: var(--o-cyan); word-break:break-word; }
+  .bz-eq{ font-size:12px; color: var(--o-dim); }
+  .bz-zh{ font-size:22px; font-weight:900; margin-top:2px; line-height:1.35; }
+  .bz-fb{ text-align:center; min-height:22px; font-size:13.5px; font-weight:800; margin:8px 0; }
+  .bz-fb.good{ color: var(--o-green); font-family: var(--mono); }
+  .bz-fb.bad{ color: var(--o-red); }
+  .bz-btns{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  .bz-btn{ border-radius:10px; padding:15px 8px; font-size:17px; font-weight:900; cursor:pointer; font-family:inherit; background:#0E1B2C; }
+  .bz-btn.no{ color: var(--o-red); border:1.5px solid rgba(255,77,94,.6); }
+  .bz-btn.yes{ color: var(--o-green); border:1.5px solid rgba(61,255,162,.6); }
+  .bz-btn:active{ transform: translateY(1px); }
 
-  /* 拼字 */
-  .spell-card{ background:#fff; border:2px solid var(--ink); border-radius:16px; padding:14px 10px 10px; box-shadow: 4px 4px 0 var(--ink); margin-bottom:14px; }
-  .spell-ask{ text-align:center; margin: 0 0 12px; }
-  .spell-zh{ font-size:26px; font-weight:800; line-height:1.35; }
-  .spell-meta{ font-size:13px; color: var(--ink-soft); font-weight:700; margin-top:4px; display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; }
-  .spell-slots{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; min-height:46px; }
-  .slot{
-    width: 34px; height: 44px; border:none; border-bottom:3px solid var(--ink); background:#F3EDDF; border-radius:7px 7px 0 0;
-    font-family:'Baloo 2',sans-serif; font-size:25px; font-weight:800; color: var(--ink); padding:0; cursor:pointer;
-    display:inline-flex; align-items:center; justify-content:center;
-  }
-  .slot.on{ background:#FFF3CF; }
-  .slot.pop{ animation: popIn .25s cubic-bezier(.2,1.6,.4,1); }
-  .slot.fixed{ background:none; border-bottom-color: transparent; cursor:default; width:16px; }
-  .slot.fixed.space{ width:14px; }
-  .slot.ok{ color: var(--good); border-bottom-color: var(--good); background:#D7EFDF; animation: hop .45s var(--d, 0ms) both; }
-  @keyframes hop{ 40%{ transform: translateY(-10px); } }
-  .slot.bad{ color: var(--bad); border-bottom-color: var(--bad); background:#F9DADA; }
-  .slot.reveal{ color: var(--good); border-bottom-color: var(--good); background:#EAF6EE; }
-  .spell-msg{ text-align:center; min-height:22px; font-weight:800; font-size:15px; margin:10px 0 2px; }
-  .spell-msg.good{ color: var(--good); }
-  .spell-msg.bad{ color: var(--bad); }
-  .spell-ex{ text-align:center; font-size:14px; line-height:1.6; color: var(--ink); min-height:4px; padding: 0 4px; }
-  .spell-ex mark{ background:#FFE79A; padding:0 3px; border-radius:4px; font-weight:700; }
-  .spell-tiles{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:14px; }
-  .tile{
-    width:46px; height:50px; border:2px solid var(--ink); border-radius:11px; color: var(--ink);
-    background: linear-gradient(to bottom, #FFF1C9, #FFD976);
-    font-family:'Baloo 2',sans-serif; font-size:25px; font-weight:800; cursor:pointer; padding:0;
-    box-shadow: 0 4px 0 #b8902a; transition: transform .08s, box-shadow .08s, opacity .15s;
-  }
-  .tile:disabled{ opacity:.18; box-shadow:none; cursor:default; transform: translateY(4px); }
-  .tile:active:not(:disabled){ transform: translateY(3px); box-shadow: 0 1px 0 #b8902a; }
-  .spell-tools{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
-  @media (max-width: 380px){ .slot{ width:28px; font-size:21px; } .tile{ width:42px; } }
+  /* M-03 密碼破解 */
+  .dc-term{ position:relative; background:#050B14; border:1.5px solid #24486C; border-radius:12px; padding:10px 10px 12px; margin-bottom:12px;
+    background-image: repeating-linear-gradient(0deg, rgba(61,255,162,.04) 0 1px, transparent 1px 3px); overflow:hidden; }
+  .dc-head{ display:flex; justify-content:space-between; align-items:center; font-family: var(--mono); font-size:11px; color: var(--o-dim); letter-spacing:1px; }
+  .dc-head b{ color: var(--o-green); }
+  .dc-strikes{ display:inline-flex; align-items:center; gap:4px; }
+  .dc-strikes i{ width:10px; height:10px; border-radius:50%; border:1.5px solid #3A2030; }
+  .dc-strikes i.on{ background: var(--o-red); border-color: var(--o-red); box-shadow: 0 0 8px rgba(255,77,94,.8); }
+  .dc-clue{ text-align:center; margin:8px 0 12px; }
+  .dc-zh{ font-size:24px; font-weight:900; line-height:1.35; }
+  .dc-meta{ font-size:12.5px; color: var(--o-dim); margin-top:3px; display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; }
+  .dc-slots{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; min-height:44px; }
+  .dslot{ width:30px; height:40px; display:inline-flex; align-items:center; justify-content:center; font-family: var(--mono); font-size:22px; font-weight:900;
+    border:1.5px solid #1F3A57; border-radius:5px; background:#0A1524; color:#3A5878; }
+  .dslot.enc{ color:#2E6A55; }
+  .dslot.cur{ border-color: var(--o-green); box-shadow: 0 0 10px rgba(61,255,162,.4); animation: curBlink 1s steps(2) infinite; }
+  @keyframes curBlink{ 50%{ border-color:#1F3A57; box-shadow:none; } }
+  .dslot.ok{ color: var(--o-green); border-color: rgba(61,255,162,.5); text-shadow: 0 0 10px rgba(61,255,162,.8); }
+  .dslot.just{ animation: decodeIn .3s steps(3); }
+  @keyframes decodeIn{ 0%{ color:#fff; background:#123; } 100%{ background:#0A1524; } }
+  .dslot.win{ background: rgba(61,255,162,.12); }
+  .dslot.reveal{ color: var(--o-amber); border-color: rgba(255,176,32,.5); text-shadow:none; }
+  .dslot.fixed{ border-color: transparent; background:none; width:14px; color: var(--o-dim); }
+  .dc-msg{ text-align:center; min-height:20px; font-family: var(--mono); font-weight:900; font-size:13px; letter-spacing:1px; margin:10px 0 2px; }
+  .dc-msg.good{ color: var(--o-green); text-shadow: 0 0 10px rgba(61,255,162,.6); }
+  .dc-msg.bad{ color: var(--o-red); }
+  .dc-ex{ text-align:center; font-size:14px; line-height:1.6; color: var(--o-text); padding:0 4px; }
+  .dc-ex mark{ background: rgba(61,255,162,.18); color: var(--o-green); padding:0 3px; border-radius:3px; font-weight:800; }
+  .dc-keys{ display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-bottom:12px; }
+  .dkey{ width:44px; height:48px; border:1.5px solid #2A4566; border-radius:8px; background: linear-gradient(to bottom, #13283F, #0C1A2B); color: var(--o-text);
+    font-family: var(--mono); font-size:21px; font-weight:900; cursor:pointer; padding:0; box-shadow: 0 3px 0 #06101C; }
+  .dkey:active:not(:disabled){ transform: translateY(2px); box-shadow: 0 1px 0 #06101C; border-color: var(--o-cyan); }
+  .dkey:disabled{ opacity:.15; box-shadow:none; cursor:default; }
+  .dkey.bad{ animation: keyBad .4s; }
+  @keyframes keyBad{ 0%,60%{ border-color: var(--o-red); color: var(--o-red); box-shadow: 0 0 12px rgba(255,77,94,.7); } }
+  .dc-tools{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  @media (max-width: 380px){ .dslot{ width:26px; font-size:19px; } .dkey{ width:40px; } }
   @media (hover: none){ .kbd-tip-row{ display:none; } }
 
-  /* 結算 */
-  .gr-hero{ border-radius:16px; padding:14px 10px 12px; margin-bottom:12px; border:2px solid var(--ink); }
-  .gr-hero.g-fish{ background: linear-gradient(160deg, #DFF3FB, #B9E2F4); }
-  .gr-hero.g-match{ background: linear-gradient(160deg, #FFF1D6, #FBD9A5); }
-  .gr-hero.g-spell{ background: linear-gradient(160deg, #E4F5E6, #BFE5C6); }
-  .game-stars{ display:flex; justify-content:center; gap:6px; }
-  .gstar{ font-size:44px; line-height:1; color: rgba(43,38,32,.18); -webkit-text-stroke: 1.5px rgba(43,38,32,.35); }
-  .gstar.on{ color:#FFC93C; -webkit-text-stroke: 2px #2B2620; animation: starIn .5s backwards cubic-bezier(.2,1.8,.4,1); }
-  @keyframes starIn{ from{ transform: scale(0) rotate(-90deg); } }
-  .gr-hero .big{ margin:6px 0 2px; }
-  .gr-record{ display:inline-block; font-size:13px; font-weight:800; color:#7a5200; background: rgba(255,255,255,.7); border-radius:20px; padding:2px 12px; }
-  .gr-record.new{ background:#FFC93C; color: var(--ink); border:2px solid var(--ink); animation: popIn .5s .9s backwards cubic-bezier(.2,1.6,.4,1); }
-  .gr-stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
-  .gr-stats > div{ background:#fff; border:2px solid var(--ink); border-radius:12px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; }
-  .gr-stats b{ font-family:'Baloo 2',sans-serif; font-size:21px; line-height:1.2; }
-  .gr-stats span{ font-size:11px; color: var(--ink-soft); font-weight:700; }
-  .gr-perfect{ font-weight:800; color: var(--good); }
-  .game-review{ text-align:left; margin-top:10px; }
-  .game-review .hist-item{ align-items:center; }
-  .confetti{ position:fixed; inset:0; pointer-events:none; z-index:80; overflow:hidden; }
-  .confetti i{ position:absolute; top:-14px; width:9px; height:14px; border-radius:2px; animation: confettiFall 2.4s ease-in forwards; }
-  @keyframes confettiFall{ to{ transform: translate(var(--dx, 0), 105vh) rotate(var(--r, 360deg)); } }
+  /* M-04 證據配對 */
+  .ev-top{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .ev-wave{ font-family: var(--mono); font-size:12px; font-weight:800; color: var(--o-amber); letter-spacing:1px; white-space:nowrap; }
+  .ev-time{ font-family: var(--mono); font-size:16px; font-weight:900; color: var(--o-cyan); min-width:40px; text-align:right; }
+  .ev-time.low{ color: var(--o-red); }
+  .ev-board{ position:relative; display:grid; grid-template-columns: 1fr 1fr; gap:0 34px; padding:12px 10px; border:1.5px solid #24486C; border-radius:12px;
+    background: radial-gradient(ellipse at 50% 0%, #142B44 0%, #0A1524 80%); min-height:260px; }
+  .ev-lines{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+  .ev-lines path{ fill:none; stroke:#FF4D5E; stroke-width:2.2; filter: drop-shadow(0 0 4px rgba(255,77,94,.8)); stroke-dasharray: 400; stroke-dashoffset: 400; animation: string .45s ease-out forwards; }
+  @keyframes string{ to{ stroke-dashoffset: 0; } }
+  .ev-col{ display:flex; flex-direction:column; gap:9px; position:relative; z-index:2; }
+  .ev-card{
+    position:relative; min-height:48px; border:1.5px solid #2A4566; border-radius:8px; background: linear-gradient(160deg, #13283F, #0C1A2B);
+    color: var(--o-text); font-family:inherit; cursor:pointer; padding:14px 8px 6px; text-align:center; -webkit-tap-highlight-color: transparent;
+  }
+  .ev-card.deal{ animation: deal .35s backwards ease-out; }
+  @keyframes deal{ from{ transform: translateY(10px); opacity:0; } }
+  .ev-code{ position:absolute; top:3px; left:6px; font-family: var(--mono); font-size:9.5px; color: var(--o-dim); letter-spacing:1px; }
+  .ev-text{ font-size:15px; font-weight:800; line-height:1.3; word-break:break-word; }
+  .ev-card.en .ev-text{ font-family: var(--mono); color: var(--o-cyan); }
+  .ev-pin{ position:absolute; top:50%; width:10px; height:10px; margin-top:-5px; border-radius:50%; background:#3A5878; border:2px solid #0A1524; }
+  .ev-card.en .ev-pin{ right:-6px; }
+  .ev-card.zh .ev-pin{ left:-6px; }
+  .ev-card.sel{ border-color: var(--o-amber); box-shadow: 0 0 0 1px var(--o-amber), 0 0 16px rgba(255,176,32,.35); }
+  .ev-card.sel .ev-pin{ background: var(--o-amber); }
+  .ev-card.linked{ border-color: rgba(61,255,162,.5); background: linear-gradient(160deg, #0F2A2A, #0B1C22); cursor:default; }
+  .ev-card.linked .ev-pin{ background:#FF4D5E; box-shadow: 0 0 6px rgba(255,77,94,.9); }
+  .ev-card.linked .ev-text{ opacity:.75; }
+  .ev-card.bad{ animation: evBad .45s; }
+  @keyframes evBad{ 0%,70%{ border-color: var(--o-red); box-shadow: 0 0 14px rgba(255,77,94,.6); } 20%{ translate:-4px; } 40%{ translate:4px; } }
+
+  /* 任務報告 */
+  .ops-report{ text-align:left; }
+  .rp-head{ display:flex; justify-content:space-between; gap:8px; font-family: var(--mono); font-size:11px; color: var(--o-dim); letter-spacing:1px; border-bottom:1px solid var(--o-line); padding-bottom:8px; }
+  .rp-status{ color: var(--o-green); font-weight:900; }
+  .ops-report.failed .rp-status{ color: var(--o-red); }
+  .rp-main{ display:flex; align-items:center; gap:16px; margin:14px 0 12px; }
+  .rp-grade{ width:84px; height:84px; flex:none; display:flex; align-items:center; justify-content:center; font-family: var(--mono); font-size:56px; font-weight:900;
+    border:3px solid currentColor; border-radius:12px; text-shadow: 0 0 18px currentColor; box-shadow: 0 0 18px -4px currentColor, inset 0 0 18px -6px currentColor;
+    transform: rotate(-8deg); animation: stamp .45s .2s backwards cubic-bezier(.2,1.6,.4,1); }
+  @keyframes stamp{ from{ transform: rotate(-8deg) scale(2.4); opacity:0; } }
+  .rp-title{ font-size:18px; font-weight:900; }
+  .rp-score{ font-family: var(--mono); font-size:34px; font-weight:900; color: var(--o-amber); text-shadow: 0 0 14px rgba(255,176,32,.5); line-height:1.1; }
+  .rp-score small{ font-size:14px; color: var(--o-dim); text-shadow:none; }
+  .rp-best{ font-size:12.5px; font-weight:800; color: var(--o-amber); margin-top:2px; }
+  .rp-stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
+  .rp-stats > div{ background: var(--o-panel); border:1px solid var(--o-line); border-radius:10px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; }
+  .rp-stats b{ font-family: var(--mono); font-size:19px; line-height:1.25; }
+  .rp-stats span{ font-size:11px; color: var(--o-dim); }
+  .rp-xp{ background: var(--o-panel); border:1px solid var(--o-line); border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .rp-xp-row{ display:flex; justify-content:space-between; font-size:14px; font-weight:800; }
+  .rp-xp-row b{ font-family: var(--mono); color: var(--o-amber); }
+  .rp-promo{ display:flex; align-items:center; gap:12px; padding:8px 10px; margin-bottom:10px; border:1.5px solid var(--o-amber); border-radius:10px;
+    background: linear-gradient(90deg, rgba(255,176,32,.18), transparent); animation: glitchIn .4s steps(3) .6s backwards; }
+  .rp-promo b{ font-size:20px; color: var(--o-amber); }
+  .rp-daily{ font-size:12.5px; color: var(--o-green); margin-top:6px; font-weight:700; }
+  .rp-perfect{ color: var(--o-green); font-weight:800; text-align:center; }
+  .ops-report .game-review{ margin-top:6px; }
+
   @media (prefers-reduced-motion: reduce){
-    .cloud, .pond-wave, .weed, .bubble, .boat-bob, .fish-wiggle, .fish-timer > div.low, .fish.reveal .fish-label{ animation:none; }
-    .mc-inner{ transition:none; }
-    .match-card.deal, .match-card.done, .slot.ok, .slot.pop, .pop-in, .shake, .gstar.on{ animation:none; }
+    .mission.active::after, .timebar > div.low, .dslot.cur, .rg-target.reveal .t-label{ animation:none; }
+    .glitch-in, .shake, .alarm, .flash-good, .ev-card.deal, .ev-lines path, .rp-grade, .rp-promo, .bz-card.enter{ animation:none; }
+    .ev-lines path{ stroke-dashoffset:0; }
+    .t-wrap, .bz-card, .xp-bar > div{ transition:none; }
   }
   .cat-tab[data-cat="adjectives3"]{ background: var(--numbers); }
   .cat-tab[data-cat="people"]{ background: var(--address); }
@@ -921,10 +1035,10 @@
 </head>
 <body>
 <div class="binder">
-  <div class="top-banner">✅ 這是最新版 v37 ｜ 其他形容詞・人物・其他副詞・其他動詞 ｜ 236 字 ＋ 警專 2724 字</div>
+  <div class="top-banner">✅ 這是最新版 v38 ｜ 其他形容詞・人物・其他副詞・其他動詞 ｜ 236 字 ＋ 警專 2724 字</div>
   <div class="masthead">
     <h1>單字大挑戰</h1>
-    <div class="sub">進階 800 單字 · 形容詞・人物・副詞・動詞 <span class="ver-badge">v37</span></div>
+    <div class="sub">進階 800 單字 · 形容詞・人物・副詞・動詞 <span class="ver-badge">v38</span></div>
   </div>
 
   <!-- BOOT：題庫是分開的檔案，載入完成前先顯示這張 -->
@@ -1023,9 +1137,9 @@
     <div class="row-label">遊戲區</div>
     <div class="mode-grid mode-grid-1">
       <div class="mode-card game" id="modeGame">
-        <div class="icon">🎮</div>
-        <h3>單字遊戲</h3>
-        <p>釣魚・配對翻牌・拼字，玩錯題和警專單字</p>
+        <div class="icon">🎯</div>
+        <h3>特勤訓練</h3>
+        <p>靶場・閃電判斷・密碼破解・證據配對</p>
       </div>
     </div>
     <div class="remind">
@@ -1433,16 +1547,20 @@
     </div>
   </div>
 
-  <!-- GAME SETUP（遊戲區：先選單字範圍，再選遊戲） -->
-  <div class="card hidden" id="gameSetupScreen">
+  <!-- GAME SETUP（遊戲區：特勤訓練。先選單字範圍，再選任務） -->
+  <div class="card ops hidden" id="gameSetupScreen">
     <div class="back-link" id="gameBackHint">← 返回選擇模式</div>
-    <div class="row-label" style="margin-top:0;">① 要複習哪些單字</div>
+    <div class="ops-tag">VOCAB OPS <span>//</span> 特勤訓練中心</div>
+    <div class="rank-card" id="rankCard"></div>
+    <div class="ops-panel" id="dailyPanel"></div>
+
+    <div class="ops-label">01 // 單字來源</div>
     <div class="pill-row" id="gameSrcRow">
-      <div class="pill active" data-src="wrong">📌 我的錯題（<span id="gameWrongCount">0</span>）</div>
-      <div class="pill" data-src="police">🚔 警專單字</div>
+      <div class="pill active" data-src="wrong">我的錯題（<span id="gameWrongCount">0</span>）</div>
+      <div class="pill" data-src="police">警專單字</div>
     </div>
     <div id="gamePoliceBox" class="hidden">
-      <div class="row-label" style="display:flex; align-items:center; justify-content:space-between;">
+      <div class="ops-sub">
         <span>選擇警專組別（可複選）</span>
         <span style="display:flex; gap:6px;">
           <button class="mini-btn" id="gameAllBtn" type="button">全選</button>
@@ -1452,29 +1570,31 @@
       <div class="cat-grid" id="gameCatGrid"></div>
     </div>
 
-    <div class="row-label">② 選一個遊戲</div>
-    <div class="game-pick" id="gamePickRow">
-      <button class="game-opt g-fish active" type="button" data-game="fish"><span class="gi">🎣</span><b>釣魚</b><small>考反應</small><span class="gbest" data-best="fish"></span></button>
-      <button class="game-opt g-match" type="button" data-game="match"><span class="gi">🧩</span><b>配對翻牌</b><small>考記憶</small><span class="gbest" data-best="match"></span></button>
-      <button class="game-opt g-spell" type="button" data-game="spell"><span class="gi">🔤</span><b>拼字</b><small>考拼寫</small><span class="gbest" data-best="spell"></span></button>
+    <div class="ops-label">02 // 選擇任務</div>
+    <div class="mission-grid" id="gamePickRow">
+      <button class="mission active" type="button" data-game="range"><span class="m-icon"></span><span class="m-code">M-01</span><b>靶場射擊</b><small>反應・認字</small><span class="m-best" data-best="range"></span></button>
+      <button class="mission" type="button" data-game="blitz"><span class="m-icon"></span><span class="m-code">M-02</span><b>閃電判斷</b><small>速度・精準</small><span class="m-best" data-best="blitz"></span></button>
+      <button class="mission" type="button" data-game="decode"><span class="m-icon"></span><span class="m-code">M-03</span><b>密碼破解</b><small>拼寫</small><span class="m-best" data-best="decode"></span></button>
+      <button class="mission" type="button" data-game="evidence"><span class="m-icon"></span><span class="m-code">M-04</span><b>證據配對</b><small>記憶・熟悉度</small><span class="m-best" data-best="evidence"></span></button>
     </div>
-    <div class="type-desc" id="gameDesc"></div>
+    <div class="ops-desc" id="gameDesc"></div>
 
     <div id="gameDirBox">
-      <div class="row-label">題目</div>
+      <div class="ops-label">03 // 題目方向</div>
       <div class="pill-row" id="gameDirRow">
-        <div class="pill active" data-dir="zh">看中文，釣英文</div>
-        <div class="pill" data-dir="en">看英文，釣中文</div>
+        <div class="pill active" data-dir="zh">看中文・射英文</div>
+        <div class="pill" data-dir="en">看英文・射中文</div>
       </div>
     </div>
 
-    <button class="big-btn" id="gameStartBtn">開始遊戲</button>
+    <button class="big-btn" id="gameStartBtn">開始任務</button>
     <div class="hint" id="gamePoolHint"></div>
+    <div class="ops-panel" id="gameBoard"></div>
   </div>
 
   <!-- GAME SCREEN -->
-  <div class="card hidden" id="gameScreen">
-    <div class="back-link" id="gameExit">← 結束遊戲</div>
+  <div class="card ops hidden" id="gameScreen">
+    <div class="back-link" id="gameExit">← 中止任務</div>
     <div class="game-hud">
       <span class="game-title" id="gameTitle"></span>
       <span class="game-stats" id="gameStats"></span>
@@ -1482,7 +1602,7 @@
     </div>
     <div class="game-hud2" id="gameHud2"><div class="game-dots" id="gameDots"></div><span class="game-combo" id="gameCombo"></span></div>
     <div id="gameStage"></div>
-    <div class="flash-done game-done hidden" id="gameDone"></div>
+    <div class="game-done hidden" id="gameDone"></div>
   </div>
 
   <!-- QUIZ SCREEN -->
@@ -1986,6 +2106,8 @@ function showScreen(el){
     || el === gameScreen);
   // 離開遊戲畫面就停掉遊戲（魚不能在背景一直游、計時器不能在別的畫面跳出來）
   if(el !== gameScreen && !gameScreen.classList.contains('hidden')) gameStop();
+  // 遊戲區用深色的特勤風格，整頁背景跟著換
+  document.body.classList.toggle('ops-mode', el === gameSetupScreen || el === gameScreen);
   [bootScreen, roleScreen, modeScreen, reportScreen, wordListScreen, articleListScreen, articleScreen,
    grammarListScreen, grammarCardScreen, grammarQuizScreen,
    setupScreen, examConfirmScreen, reviewSetupScreen, policeSetupScreen, policeStudySetupScreen, flashScreen,
@@ -4459,64 +4581,103 @@ document.querySelectorAll('#retryCountRow .pill').forEach(p=>{
 // ---------------- Pronunciation ----------------
 // Uses the browser's built-in speech engine: no network, no account, no cost,
 // and it keeps working offline. Older browsers simply don't get the buttons.
-// ---------------- 遊戲區 ----------------
-// 用遊戲複習單字：釣魚、配對翻牌、拼字。字的來源只有兩種：我的錯題、警專單字。
-// 遊戲跟單字卡一樣是練習用的：不寫測驗紀錄、不改錯題紀錄 —— 點錯魚不會讓錯題
-// 變多，碰運氣釣對也不會把錯題扣掉（扣錯題要靠「錯題重練」）。
-// 遊戲自己的「最佳紀錄」和音效開關只存在這台裝置（vocabQuiz:gameBest / gameSound），
-// 不進雲端、老師報告也看不到。
+// ---------------- 遊戲區：特勤訓練 ----------------
+// 四個任務：靶場射擊、閃電判斷、密碼破解、證據配對。字的來源只有兩種：我的錯題、警專單字。
+// 遊戲是練習用的：不寫測驗紀錄、不改錯題紀錄 —— 打錯靶不會讓錯題變多，碰運氣打中也
+// 不會把錯題扣掉（扣錯題要靠「錯題重練」）。
+// 經驗值、警階、每日任務、排行榜、音效開關只存在這台裝置（vocabQuiz:gameOps /
+// vocabQuiz:gameSound），不進雲端、老師報告也看不到。
 const GAME_INFO = {
-  fish:  { icon:'🎣', name:'釣魚', n:10, tag:'考反應',
-    desc:'魚身上寫著答案，在時間內點對的那一條魚。越快釣到分數越高，連續釣對還有加分；點錯或時間到會少一顆愛心，三顆用完就結束。' },
-  match: { icon:'🧩', name:'配對翻牌', n:6, tag:'考記憶',
-    desc:'牌都蓋著，一次翻兩張，英文和它的中文配成一對就會留下來。翻越少次、越快配完越厲害。' },
-  spell: { icon:'🔤', name:'拼字', n:10, tag:'考拼寫',
-    desc:'看中文，依序點字母把單字拼出來（電腦可以直接打字）。可以按 🔊 聽發音，卡住了按 💡 看下一個字母；拼對會秀出例句。' }
+  range:    { code:'M-01', name:'靶場射擊', en:'TARGET RANGE', n:10, tag:'反應・認字', xpEach:12,
+    desc:'紙靶從兩側滑出，靶上寫著答案，點中正確的靶。越快命中分數越高，連續命中倍率會往上疊（最高 ×4）；打錯或超時扣一格護盾，三格用完任務失敗。' },
+  blitz:    { code:'M-02', name:'閃電判斷', en:'BLITZ CHECK', secs:60, tag:'速度・精準', xpEach:5,
+    desc:'60 秒內判斷英文和中文配得對不對：對就往右滑（或按 ✓、→），不對就往左滑（或按 ✗、←）。答錯扣 3 秒，連續答對倍率上升。' },
+  decode:   { code:'M-03', name:'密碼破解', en:'CODE BREAKER', n:8, tag:'拼寫', xpEach:15,
+    desc:'單字被加密成亂碼，看中文線索依序輸入字母，每輸對一個就解開一格（電腦可以直接打字）。鍵盤裡混了假字母；每組最多錯 3 次，「解一格」會扣分。' },
+  evidence: { code:'M-04', name:'證據配對', en:'EVIDENCE LINK', secs:90, tag:'記憶・熟悉度', xpEach:8,
+    desc:'左邊英文、右邊中文，點一張再點另一張把它們連起來。90 秒內整理完三批證據，配錯扣 5 秒，剩下的時間會換成加分。' }
 };
-const FISH_TIME = 15;          // 每一題幾秒
-const FISH_HEARTS = 3;
-const FISH_EMOJI = ['🐟','🐠','🐡','🐟'];
-const ROD_TIP = { x: 84, y: 8 };   // 釣竿尖端在池子裡的座標（跟 fishStart 裡畫的船一起改）
-const WATER_Y = 46;                // 水面高度
-const GAME_BEST_KEY = 'vocabQuiz:gameBest';
+const GAME_ICON = {
+  range:    '<svg viewBox="0 0 32 32" class="m-svg"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 1v8M16 23v8M1 16h8M23 16h8"/></svg>',
+  blitz:    '<svg viewBox="0 0 32 32" class="m-svg"><path d="M18 2 6 18h9l-2 12 13-17h-9z"/></svg>',
+  decode:   '<svg viewBox="0 0 32 32" class="m-svg"><rect x="6" y="14" width="20" height="15" rx="2"/><path d="M10 14V9a6 6 0 0 1 12 0v5"/><path d="M16 20v4"/></svg>',
+  evidence: '<svg viewBox="0 0 32 32" class="m-svg"><rect x="2" y="5" width="11" height="8" rx="1.5"/><rect x="19" y="19" width="11" height="8" rx="1.5"/><path d="M13 9c8 0 2 14 6 14"/></svg>'
+};
+const RANGE_TIME = 12, RANGE_SHIELDS = 3;
+const BLITZ_PENALTY = 3, EVIDENCE_PENALTY = 5, DECODE_STRIKES = 3;
+const EVIDENCE_WAVE = 5, EVIDENCE_WAVES = 3;
+const OPS_KEY = 'vocabQuiz:gameOps';
 const GAME_SOUND_KEY = 'vocabQuiz:gameSound';
-let gameSrc = 'wrong', gameKind = 'fish', gameDir = 'zh';
+// 訓練階級：遊戲裡的稱號，不代表真實的警察官階順序
+const RANKS = [
+  { xp:0, name:'見習學員' }, { xp:150, name:'學員' }, { xp:400, name:'警員' }, { xp:800, name:'資深警員' },
+  { xp:1400, name:'巡佐' }, { xp:2200, name:'巡官' }, { xp:3200, name:'分隊長' }, { xp:4500, name:'所長' },
+  { xp:6000, name:'大隊長' }, { xp:8000, name:'局長' }
+];
+const DAILY_XP = 60;
+const DAILY_POOL = [
+  { id:'range_hits', n:15, text:n=>`靶場命中 ${n} 個目標`, sum:true,  from:r=> r.kind === 'range' ? r.hits : 0 },
+  { id:'blitz_best', n:20, text:n=>`閃電判斷單場答對 ${n} 題`, sum:false, from:r=> r.kind === 'blitz' ? r.correct : 0 },
+  { id:'decode_words', n:6, text:n=>`破解 ${n} 組密碼`, sum:true,  from:r=> r.kind === 'decode' ? r.solved : 0 },
+  { id:'evidence_pairs', n:20, text:n=>`配對 ${n} 組證據`, sum:true,  from:r=> r.kind === 'evidence' ? r.pairs : 0 },
+  { id:'combo', n:8, text:n=>`任一任務連擊達到 ${n}`, sum:false, from:r=> r.maxCombo },
+  { id:'play', n:3, text:n=>`完成 ${n} 場任務`, sum:true,  from:()=> 1 },
+  { id:'grade', n:1, text:()=> '任一任務拿到 A 級以上', sum:false, from:r=> (r.grade === 'S' || r.grade === 'A') ? 1 : 0 }
+];
+let gameSrc = 'wrong', gameKind = 'range', gameDir = 'zh';
 const selectedGameCats = new Set();
-const game = { kind:null, words:[], i:0, score:0, got:0, hearts:FISH_HEARTS, missed:[], hints:0, tries:0,
-  startAt:0, raf:0, timers:[], intervals:[], running:false, started:false, q:null, fish:[], open:[],
-  matched:0, lock:false, sp:null, combo:0, maxCombo:0, results:[] };
+const game = { kind:null, words:[], i:0, score:0, hits:0, shields:RANGE_SHIELDS, missed:[], hints:0,
+  startAt:0, raf:0, timers:[], intervals:[], running:false, started:false, tick:null,
+  combo:0, maxCombo:0, results:[], q:null, targets:[], bz:null, sp:null, ev:null };
 const reduceMotion = (()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } })();
 
 // ---- 音效（WebAudio 自己合成，不用下載音檔）----
 let gameSound = (()=>{ try{ return localStorage.getItem(GAME_SOUND_KEY) !== 'off'; }catch(e){ return true; } })();
 let sfxCtx = null;
 const SFX = {
-  good:  [[660,.07],[990,.13]],
-  combo: [[784,.06],[988,.06],[1319,.14]],
-  bad:   [[220,.11],[165,.18]],
-  pop:   [[620,.04]],
-  flip:  [[420,.035]],
-  tick:  [[440,.08]],
-  go:    [[880,.18]],
-  win:   [[523,.1],[659,.1],[784,.1],[1047,.26]],
-  end:   [[392,.12],[330,.12],[262,.24]]
+  hit:     [[1046,.05,'square'],[1568,.09,'square']],
+  lock:    [[880,.04,'square'],[1320,.07,'square']],
+  miss:    [[150,.18,'sawtooth']],
+  tick:    [[660,.06,'square']],
+  go:      [[990,.2,'square']],
+  combo:   [[880,.05,'square'],[1175,.05,'square'],[1568,.11,'square']],
+  levelup: [[523,.08,'square'],[659,.08,'square'],[784,.08,'square'],[1047,.3,'triangle']],
+  end:     [[330,.12,'triangle'],[247,.22,'triangle']],
+  click:   [[1400,.025,'square']]
 };
+function sfxCtxReady(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  sfxCtx = sfxCtx || new AC();
+  if(sfxCtx.state === 'suspended') sfxCtx.resume();
+  return sfxCtx;
+}
 function sfx(kind){
   if(!gameSound) return;
   try{
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if(!AC) return;
-    sfxCtx = sfxCtx || new AC();
-    if(sfxCtx.state === 'suspended') sfxCtx.resume();
-    let t = sfxCtx.currentTime + 0.01;
-    (SFX[kind] || []).forEach(([f, d])=>{
-      const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
-      o.type = kind === 'bad' ? 'square' : 'triangle';
-      o.frequency.setValueAtTime(f, t);
+    const ctx = sfxCtxReady();
+    if(!ctx) return;
+    let t = ctx.currentTime + 0.01;
+    if(kind === 'shot'){
+      // 槍聲：一小段白噪音，低通後快速衰減
+      const len = Math.floor(ctx.sampleRate * 0.14);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for(let k = 0; k < len; k++) data[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3);
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 1800; g.gain.value = 0.22;
+      src.connect(f); f.connect(g); g.connect(ctx.destination);
+      src.start(t);
+      return;
+    }
+    (SFX[kind] || []).forEach(([freq, d, type])=>{
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'square';
+      o.frequency.setValueAtTime(freq, t);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(kind === 'bad' ? 0.05 : 0.13, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(type === 'sawtooth' ? 0.05 : 0.045, t + 0.008);
       g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      o.connect(g); g.connect(sfxCtx.destination);
+      o.connect(g); g.connect(ctx.destination);
       o.start(t); o.stop(t + d + 0.02);
       t += d * 0.9;
     });
@@ -4533,36 +4694,96 @@ document.getElementById('gameSoundBtn').addEventListener('click', ()=>{
   gameSound = !gameSound;
   try{ localStorage.setItem(GAME_SOUND_KEY, gameSound ? 'on' : 'off'); }catch(e){}
   paintSoundBtn();
-  sfx('pop');
+  sfx('click');
 });
 
-// ---- 最佳紀錄 ----
-function loadGameBest(){ try{ return JSON.parse(localStorage.getItem(GAME_BEST_KEY)) || {}; }catch(e){ return {}; } }
-function bestText(kind){
-  const b = loadGameBest()[kind];
-  if(!b) return '';
-  return kind === 'match' ? `🏆 ${b.tries} 次・${b.secs} 秒` : `🏆 ${b.score} 分`;
+// ---- 經驗值、警階、每日任務、排行榜 ----
+function loadOps(){
+  try{
+    const d = JSON.parse(localStorage.getItem(OPS_KEY));
+    if(d && typeof d === 'object') return { xp: Number(d.xp) || 0, day: d.day || 0, prog: d.prog || {}, done: d.done || [], board: d.board || {} };
+  }catch(e){}
+  return { xp:0, day:0, prog:{}, done:[], board:{} };
 }
-// 回傳 true 表示破紀錄。配對翻牌要滿 6 對才記（字少時牌比較少，不能比）
-function saveGameBest(kind, rec){
-  const all = loadGameBest();
-  const old = all[kind];
-  let better;
-  if(kind === 'match'){
-    if(rec.n !== GAME_INFO.match.n) return false;
-    better = !old || rec.tries < old.tries || (rec.tries === old.tries && rec.secs < old.secs);
-  } else {
-    better = rec.score > 0 && (!old || rec.score > old.score);
+function saveOps(o){ try{ localStorage.setItem(OPS_KEY, JSON.stringify(o)); }catch(e){} }
+function opsToday(o){
+  const d = dayNum(new Date());
+  if(o.day !== d){ o.day = d; o.prog = {}; o.done = []; }
+  return o;
+}
+function rankOf(xp){ let k = 0; RANKS.forEach((r, i)=>{ if(xp >= r.xp) k = i; }); return k; }
+function rankPct(xp){
+  const k = rankOf(xp), cur = RANKS[k], next = RANKS[k + 1];
+  return next ? (xp - cur.xp) / (next.xp - cur.xp) : 1;
+}
+// 每天固定抽三個任務（同一天不管打開幾次都一樣）
+function todayMissions(){
+  let seed = dayNum(new Date()) % 233280;
+  const idx = [];
+  while(idx.length < 3){
+    seed = (seed * 9301 + 49297) % 233280;
+    const k = seed % DAILY_POOL.length;
+    if(!idx.includes(k)) idx.push(k);
   }
-  if(better){
-    all[kind] = rec;
-    try{ localStorage.setItem(GAME_BEST_KEY, JSON.stringify(all)); }catch(e){}
-  }
-  return better;
+  return idx.map(k => DAILY_POOL[k]);
+}
+function badgeSVG(k){
+  const chevrons = (k % 3) + 1, stars = Math.floor(k / 3);
+  let s = '<svg viewBox="0 0 48 56" class="badge-svg" aria-hidden="true">'
+    + '<path d="M24 2 L44 9 V26 C44 40 35 49 24 54 C13 49 4 40 4 26 V9 Z" fill="#0B2236" stroke="#3FE0FF" stroke-width="2.5"/>';
+  for(let i = 0; i < chevrons; i++) s += `<path d="M13 ${31 + i * 7} L24 ${25 + i * 7} L35 ${31 + i * 7}" stroke="#FFB020" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(stars) s += `<text x="24" y="20" text-anchor="middle" font-size="9" fill="#FFB020">${'★'.repeat(stars)}</text>`;
+  return s + '</svg>';
+}
+function rankCardHTML(xp){
+  const k = rankOf(xp), cur = RANKS[k], next = RANKS[k + 1];
+  return `<div class="rank-badge">${badgeSVG(k)}</div><div class="rank-info">`
+    + `<div class="rank-name">${cur.name}<span class="rank-lv">LV.${k + 1}</span></div>`
+    + `<div class="xp-bar"><div style="width:${(rankPct(xp) * 100).toFixed(1)}%"></div></div>`
+    + `<div class="rank-next">${next ? `距離「${next.name}」還差 ${next.xp - xp} XP` : '已達最高階級'}<span>${xp} XP</span></div></div>`;
+}
+function dailyHTML(o){
+  return `<div class="ops-label" style="margin-top:0">每日任務<span class="dim">　每項 +${DAILY_XP} XP</span></div>`
+    + todayMissions().map(m=>{
+      const done = o.done.includes(m.id), v = Math.min(m.n, o.prog[m.id] || 0);
+      return `<div class="daily${done ? ' done' : ''}" data-mission="${m.id}"><span class="chk">${done ? '✔' : ''}</span>`
+        + `<span class="dtext">${m.text(m.n)}</span><span class="dprog">${done ? '完成' : `${v}/${m.n}`}</span></div>`;
+    }).join('');
+}
+function fmtMD(ts){ const d = new Date(ts); return `${d.getMonth() + 1}/${d.getDate()}`; }
+function boardHTML(kind){
+  const list = loadOps().board[kind] || [];
+  return `<div class="ops-label" style="margin-top:0">個人排行榜<span class="dim">　${GAME_INFO[kind].name}</span></div>`
+    + (list.length
+      ? `<ol class="ops-board">${list.map((e, i)=>`<li><span class="bpos">#${i + 1}</span><span class="bscore">${e.score}</span>`
+        + `<span class="bgrade g-${e.grade}">${e.grade}</span><span class="bdate">${fmtMD(e.at)}</span></li>`).join('')}</ol>`
+      : `<div class="dim small">還沒有紀錄，出一次任務吧</div>`);
+}
+function bestScore(kind){ const l = loadOps().board[kind]; return l && l.length ? l[0].score : 0; }
+// 一場任務結束：加經驗值、算每日任務、寫排行榜
+function opsRecord(r){
+  const o = opsToday(loadOps());
+  const xpBefore = o.xp;
+  let xp = r.xp;
+  const finished = [];
+  todayMissions().forEach(m=>{
+    if(o.done.includes(m.id)) return;
+    const v = m.from(r) || 0;
+    o.prog[m.id] = m.sum ? (o.prog[m.id] || 0) + v : Math.max(o.prog[m.id] || 0, v);
+    if(o.prog[m.id] >= m.n){ o.done.push(m.id); xp += DAILY_XP; finished.push(m); }
+  });
+  o.xp += xp;
+  const entry = { score: r.score, grade: r.grade, at: Date.now() };
+  const list = (o.board[r.kind] || []).concat([entry]).sort((a, b)=> b.score - a.score || a.at - b.at);
+  const pos = list.indexOf(entry);
+  o.board[r.kind] = list.slice(0, 5);
+  saveOps(o);
+  return { xp, finished, xpBefore, xpAfter: o.xp, rankBefore: rankOf(xpBefore), rankAfter: rankOf(o.xp), pos: pos < 5 ? pos : -1 };
 }
 
-// 拼字只出「全部是英文字母」的字：片語的空格、連字號照樣顯示在格子裡，
-// 但 Mr. 這種有句點的、或長到手機一排放不下的字母方塊就不出。
+// ---- 選字 ----
+// 密碼破解只出「全部是英文字母」的字：片語的空格、連字號照樣顯示，
+// 但 Mr. 這種有句點的、或長到手機一排放不下的就不出。
 function spellable(w){
   const s = String(w.en || '');
   const letters = s.replace(/[^A-Za-z]/g, '').length;
@@ -4575,14 +4796,14 @@ function gameSourceWords(){
 }
 function gameWordsFor(kind){
   const ws = gameSourceWords();
-  return kind === 'spell' ? ws.filter(spellable) : ws;
+  return kind === 'decode' ? ws.filter(spellable) : ws;
 }
-// 干擾選項（釣魚的其他魚）：錯題從所有教過的字找，警專從選的組別找，
-// 實際挑法跟測驗一樣交給 makeQuestion（警專會挑同詞性、不會兩個都對）
+// 干擾選項：錯題從所有教過的字找，警專從選的組別找，挑法交給 makeQuestion
+// （警專會挑同詞性、不會兩個都對）
 function gameDistractorPool(){
   return gameSrc === 'wrong' ? retrainPool() : policePool(selectedGameCats);
 }
-// 配對翻牌的字不能有兩個意思相同的，否則 tidy 的中文配 neat 也說得通
+// 證據配對的字不能有兩個意思相同的，否則 tidy 的中文配 neat 也說得通
 function pickMatchWords(pool, n){
   const chosen = [];
   for(const w of weightedSample(pool, pool.length)){
@@ -4592,13 +4813,34 @@ function pickMatchWords(pool, n){
   }
   return chosen;
 }
+function gameNeed(kind){ return kind === 'blitz' || kind === 'evidence' ? 2 : 1; }
+// 錯越多次的字越容易抽到（weightedSample 看錯題次數）
 function gameRoundWords(kind){
   const pool = gameWordsFor(kind);
-  if(kind === 'match') return pickMatchWords(pool, GAME_INFO.match.n);
-  // 錯越多次的字越容易抽到
+  if(kind === 'evidence') return pickMatchWords(pool, EVIDENCE_WAVE * EVIDENCE_WAVES);
+  if(kind === 'blitz') return weightedSample(pool, pool.length);
   return weightedSample(pool, Math.min(GAME_INFO[kind].n, pool.length));
 }
+function evidenceWaves(words){
+  if(words.length <= EVIDENCE_WAVE) return [words];
+  const waves = [];
+  for(let k = 0; k < words.length; k += EVIDENCE_WAVE) waves.push(words.slice(k, k + EVIDENCE_WAVE));
+  // 最後一批只剩一組就併進前一批，不要出現只有一張牌的配對
+  if(waves.length > 1 && waves[waves.length - 1].length < 2) waves[waves.length - 2].push(...waves.pop());
+  return waves;
+}
 
+// ---- 設定頁 ----
+function paintOpsHeader(){
+  const o = opsToday(loadOps());
+  document.getElementById('rankCard').innerHTML = rankCardHTML(o.xp);
+  document.getElementById('dailyPanel').innerHTML = dailyHTML(o);
+  document.getElementById('gameBoard').innerHTML = boardHTML(gameKind);
+  document.querySelectorAll('#gamePickRow [data-best]').forEach(el=>{
+    const b = bestScore(el.dataset.best);
+    el.textContent = b ? `BEST ${b}` : '';
+  });
+}
 function updateGamePoolHint(){
   const hint = document.getElementById('gamePoolHint');
   const btn = document.getElementById('gameStartBtn');
@@ -4606,41 +4848,47 @@ function updateGamePoolHint(){
   const wrongN = retrainable().length;
   document.getElementById('gameWrongCount').textContent = wrongN;
   document.getElementById('gamePoliceBox').classList.toggle('hidden', gameSrc !== 'police');
-  document.getElementById('gameDirBox').classList.toggle('hidden', gameKind !== 'fish');
+  document.getElementById('gameDirBox').classList.toggle('hidden', gameKind !== 'range');
   document.getElementById('gameDesc').textContent = GAME_INFO[gameKind].desc;
-  document.querySelectorAll('#gamePickRow [data-best]').forEach(el => el.textContent = bestText(el.dataset.best));
+  paintOpsHeader();
   const all = gameSourceWords();
   const ws = gameWordsFor(gameKind);
-  const need = gameKind === 'match' ? 2 : 1;
   let msg, ok = false;
   if(gameSrc === 'wrong' && wrongN === 0) msg = '目前沒有錯題。先去做幾次測驗，或改選「警專單字」。';
   else if(gameSrc === 'police' && selectedGameCats.size === 0) msg = '請先選一組警專單字';
-  else if(ws.length < need) msg = gameKind === 'spell'
-    ? '這些都是片語或有符號的字，沒辦法玩拼字，換一個遊戲或多選幾組'
-    : '字太少了，多選幾組再玩';
+  else if(ws.length < gameNeed(gameKind)) msg = gameKind === 'decode'
+    ? '這些都是片語或有符號的字，沒辦法破解密碼，換一個任務或多選幾組'
+    : '字太少了，多選幾組再出任務';
   else {
     ok = true;
-    const round = gameKind === 'match'
-      ? Math.min(GAME_INFO.match.n, pickMatchWords(ws, GAME_INFO.match.n).length) + ' 對牌'
-      : Math.min(GAME_INFO[gameKind].n, ws.length) + ' 題';
-    msg = `${gameSrc === 'wrong' ? '錯題' : `選了 ${selectedGameCats.size} 組`}共 ${all.length} 個字，這一局 ${round}`;
-    if(gameKind === 'spell' && ws.length < all.length) msg += `（片語和有符號的 ${all.length - ws.length} 個字不出拼字）`;
+    let round;
+    if(gameKind === 'blitz') round = `60 秒，從 ${ws.length} 個字出題`;
+    else if(gameKind === 'evidence'){
+      const n = pickMatchWords(ws, EVIDENCE_WAVE * EVIDENCE_WAVES).length;
+      round = `${n} 組證據、分 ${evidenceWaves(new Array(n).fill(0)).length} 批`;
+    } else round = `${Math.min(GAME_INFO[gameKind].n, ws.length)} ${gameKind === 'range' ? '個目標' : '組密碼'}`;
+    msg = `${gameSrc === 'wrong' ? '錯題' : `選了 ${selectedGameCats.size} 組`}共 ${all.length} 個字・這次任務：${round}`;
+    if(gameKind === 'decode' && ws.length < all.length) msg += `（片語和有符號的 ${all.length - ws.length} 個字不出密碼）`;
   }
   hint.textContent = msg;
   btn.disabled = !ok;
 }
-
 function pickPill(rowId, attr, onPick){
   document.querySelectorAll(`#${rowId} [data-${attr}]`).forEach(p=> p.addEventListener('click', ()=>{
     document.querySelectorAll(`#${rowId} [data-${attr}]`).forEach(x=>x.classList.remove('active'));
     p.classList.add('active');
     onPick(p.dataset[attr]);
+    sfx('click');
     updateGamePoolHint();
   }));
 }
 pickPill('gameSrcRow', 'src', v => gameSrc = v);
 pickPill('gamePickRow', 'game', v => gameKind = v);
 pickPill('gameDirRow', 'dir', v => gameDir = v);
+document.querySelectorAll('#gamePickRow [data-game]').forEach(el=>{
+  const ic = el.querySelector('.m-icon');
+  if(ic) ic.innerHTML = GAME_ICON[el.dataset.game];
+});
 document.getElementById('gameAllBtn').addEventListener('click', ()=>
   setAllInGrid(document.getElementById('gameCatGrid'), selectedGameCats, true, updateGamePoolHint));
 document.getElementById('gameNoneBtn').addEventListener('click', ()=>
@@ -4657,6 +4905,7 @@ document.getElementById('gameExit').addEventListener('click', ()=>{
   showScreen(gameSetupScreen);
 });
 
+// ---- 共用 ----
 function gameLater(fn, ms){ game.timers.push(setTimeout(fn, ms)); }
 function gameEvery(fn, ms){ game.intervals.push(setInterval(fn, ms)); }
 function gameStop(){
@@ -4667,7 +4916,6 @@ function gameStop(){
   game.intervals.forEach(clearInterval);
   game.timers = [];
   game.intervals = [];
-  clearConfetti();
 }
 // 同一個動畫 class 要能連續觸發：先拿掉、強制重排、再加回去
 function replay(el, cls){
@@ -4676,53 +4924,15 @@ function replay(el, cls){
   void el.offsetWidth;
   el.classList.add(cls);
 }
-function fmtSecs(s){ return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
-function gameHud(){
-  const n = game.words.length;
-  let s = '';
-  if(game.kind === 'fish'){
-    s = `<span class="hearts">${'❤️'.repeat(Math.max(0, game.hearts))}${'<span class="lost">🤍</span>'.repeat(FISH_HEARTS - Math.max(0, game.hearts))}</span>`
-      + `<span class="pts"><b>${game.score}</b> 分</span>`;
-  } else if(game.kind === 'match'){
-    const secs = Math.round((Date.now() - game.startAt) / 1000);
-    s = `<span>配對 <b>${game.matched}</b>/${n}</span><span>翻 <b>${game.tries}</b> 次</span><span>⏱ ${fmtSecs(secs)}</span>`;
-  } else {
-    s = `<span>拼對 <b>${game.got}</b>/${n}</span><span class="pts"><b>${game.score}</b> 分</span>`;
-  }
-  document.getElementById('gameStats').innerHTML = s;
-  const dots = document.getElementById('gameDots');
-  dots.innerHTML = game.kind === 'match' ? '' : game.words.map((w, k)=>
-    `<span class="gdot ${game.results[k] || ''}${k === game.i && game.running ? ' cur' : ''}"></span>`).join('');
-  const combo = document.getElementById('gameCombo');
-  combo.textContent = game.combo >= 2 ? `🔥 連續 ${game.combo}` : '';
-}
-
-function startGame(){
-  gameStop();
-  const kind = gameKind;
-  const words = gameRoundWords(kind);
-  if(!words.length) return;
-  Object.assign(game, { kind, words, i:0, score:0, got:0, hearts:FISH_HEARTS, missed:[], hints:0, tries:0,
-    startAt: Date.now(), q:null, fish:[], open:[], matched:0, lock:false, sp:null, running:true, started:false,
-    combo:0, maxCombo:0, results: words.map(()=> '') });
-  const info = GAME_INFO[kind];
-  document.getElementById('gameTitle').textContent = `${info.icon} ${info.name}`;
-  document.getElementById('gameStage').classList.remove('hidden');
-  document.getElementById('gameHud2').classList.remove('hidden');
-  document.getElementById('gameDone').classList.add('hidden');
-  paintSoundBtn();
-  showScreen(gameScreen);
-  if(kind === 'fish') fishStart();
-  else if(kind === 'match') matchStart();
-  else spellStart();
-  gameHud();
-}
-function gameMiss(w){ if(!game.missed.includes(w)) game.missed.push(w); }
+function fmtSecs(s){ s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+function comboMult(){ return game.combo >= 9 ? 4 : game.combo >= 6 ? 3 : game.combo >= 3 ? 2 : 1; }
 function addCombo(ok){
+  const before = comboMult();
   if(ok){ game.combo += 1; game.maxCombo = Math.max(game.maxCombo, game.combo); }
   else game.combo = 0;
+  return comboMult() > before;   // 倍率剛升級
 }
-// 在某個容器裡飄出一個字（+24、✨、💦），動畫播完自己消失
+function gameMiss(w){ if(w && !game.missed.includes(w)) game.missed.push(w); }
 function floatFx(parent, text, x, y, cls){
   if(!parent) return;
   const el = document.createElement('span');
@@ -4733,522 +4943,724 @@ function floatFx(parent, text, x, y, cls){
   parent.appendChild(el);
   setTimeout(()=> el.remove(), 1100);
 }
+function gameHud(){
+  const k = game.kind;
+  let s = '';
+  if(k === 'range'){
+    s = `<span class="shields" title="護盾">${'<i class="on"></i>'.repeat(Math.max(0, game.shields))}${'<i></i>'.repeat(RANGE_SHIELDS - Math.max(0, game.shields))}</span>`
+      + `<span class="pts">${game.score}</span>`;
+  } else if(k === 'blitz'){
+    s = `<span class="pts">${game.score}</span>`;
+  } else if(k === 'decode'){
+    s = `<span class="pts">${game.score}</span>`;
+  } else if(k === 'evidence'){
+    s = `<span>${game.ev ? game.ev.pairs : 0}<small>/${game.words.length} 組</small></span><span class="pts">${game.score}</span>`;
+  }
+  document.getElementById('gameStats').innerHTML = s;
+  const dots = document.getElementById('gameDots');
+  dots.innerHTML = (k === 'range' || k === 'decode') ? game.words.map((w, i)=>
+    `<span class="gdot ${game.results[i] || ''}${i === game.i && game.running ? ' cur' : ''}"></span>`).join('') : '';
+  const combo = document.getElementById('gameCombo');
+  combo.innerHTML = game.combo >= 2 ? `COMBO ${game.combo}${comboMult() > 1 ? `<b>×${comboMult()}</b>` : ''}` : '';
+}
+// 開局倒數 3、2、1、GO：倒數完才開始計時、才能作答
+function opsCountdown(host, onGo){
+  const box = document.createElement('div');
+  box.className = 'ops-count';
+  host.appendChild(box);
+  ['3', '2', '1', 'GO'].forEach((t, k)=> gameLater(()=>{
+    box.textContent = t;
+    replay(box, 'pulse');
+    sfx(k < 3 ? 'tick' : 'go');
+  }, k * 420));
+  gameLater(()=>{ box.remove(); game.started = true; if(onGo) onGo(); }, 4 * 420);
+}
 
-// ---- 🎣 釣魚 ----
-function fishStart(){
-  const weeds = [8, 22, 47, 70, 88].map((l, k)=>
-    `<span class="weed" style="left:${l}%;animation-delay:-${k * 0.7}s">${k % 2 ? '🌱' : '🌿'}</span>`).join('');
-  const bubbles = [12, 30, 52, 66, 81, 93].map((l, k)=>
-    `<span class="bubble" style="left:${l}%;animation-delay:-${(k * 1.3).toFixed(1)}s;animation-duration:${5 + k % 3}s"></span>`).join('');
-  document.getElementById('gameStage').innerHTML =
-    `<div class="fish-prompt"><div class="fish-ask-label" id="fishAskLabel"></div>`
-    + `<div class="fish-ask" id="fishAsk"></div>`
-    + `<div class="fish-timer"><div id="fishTimer"></div></div></div>`
-    + `<div class="pond" id="pond">`
-    +   `<div class="pond-sky"><span class="pond-sun"></span><span class="cloud c1"></span><span class="cloud c2"></span></div>`
-    +   `<div class="pond-wave"></div><div class="pond-light"></div>${bubbles}`
-    +   `<div class="pond-floor">${weeds}<span class="rock" style="left:34%">🪨</span><span class="rock" style="left:78%">🐚</span></div>`
-    +   `<svg class="pond-rig" aria-hidden="true">`
-    +     `<g class="boat-bob"><g transform="translate(10,14)">`
-    +       `<line x1="30" y1="14" x2="74" y2="-6" stroke="#5a3a1c" stroke-width="3" stroke-linecap="round"/>`
-    +       `<path d="M20 23 L22 12 Q26 9 30 12 L32 23 Z" fill="#E8604C" stroke="#2B2620" stroke-width="2"/>`
-    +       `<circle cx="26" cy="6" r="6" fill="#F6CFA8" stroke="#2B2620" stroke-width="2"/>`
-    +       `<path d="M19 4 Q26 -4 33 4 Z" fill="#F2B632" stroke="#2B2620" stroke-width="1.5"/>`
-    +       `<path d="M-2 22 L62 22 L53 35 L7 35 Z" fill="#A8642F" stroke="#2B2620" stroke-width="2" stroke-linejoin="round"/>`
-    +       `<line x1="4" y1="27" x2="57" y2="27" stroke="#7d4520" stroke-width="1.5"/>`
-    +     `</g></g>`
-    +     `<line id="fishLine" x1="${ROD_TIP.x}" y1="${ROD_TIP.y}" x2="${ROD_TIP.x + 14}" y2="80" stroke="#2B2620" stroke-width="1.4"/>`
-    +     `<path id="fishHook" d="M0 0 L0 8 Q0 13 5 13 Q9 13 9 9" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>`
-    +   `</svg>`
-    +   `<div class="fish-msg" id="fishMsg"></div>`
-    +   `<div class="pond-count hidden" id="pondCount"></div>`
-    + `</div>`;
-  fishQuestion();
-  fishCountdown();
+function startGame(){
+  gameStop();
+  const kind = gameKind;
+  const words = gameRoundWords(kind);
+  if(words.length < gameNeed(kind)) return;
+  Object.assign(game, { kind, words, i:0, score:0, hits:0, shields:RANGE_SHIELDS, missed:[], hints:0,
+    startAt: Date.now(), running:true, started:false, tick:null, combo:0, maxCombo:0, decodeBase:0,
+    results: words.map(()=> ''), q:null, targets:[], bz:null, sp:null, ev:null });
+  const info = GAME_INFO[kind];
+  document.getElementById('gameTitle').innerHTML = `<span class="gt-code">${info.code}</span>${info.name}`;
+  document.getElementById('gameStage').classList.remove('hidden');
+  document.getElementById('gameHud2').classList.remove('hidden');
+  document.getElementById('gameDone').classList.add('hidden');
+  paintSoundBtn();
+  showScreen(gameScreen);
+  if(kind === 'range') rangeStart();
+  else if(kind === 'blitz') blitzStart();
+  else if(kind === 'decode') decodeStart();
+  else evidenceStart();
+  gameHud();
   let last = performance.now();
   const loop = now=>{
     if(!game.running) return;
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));   // 切到背景再回來不會一次跳很遠
     last = now;
-    fishTick(dt, now / 1000);
+    if(game.tick) game.tick(dt, now / 1000);
     game.raf = requestAnimationFrame(loop);
   };
   game.raf = requestAnimationFrame(loop);
 }
-// 開局 3、2、1：魚先游起來，倒數完才開始計時、才能點
-function fishCountdown(){
-  const box = document.getElementById('pondCount');
-  const steps = ['3', '2', '1', '開始！'];
-  box.classList.remove('hidden');
-  steps.forEach((t, k)=> gameLater(()=>{
-    box.textContent = t;
-    replay(box, 'pulse');
-    sfx(k < 3 ? 'tick' : 'go');
-  }, k * 450));
-  gameLater(()=>{ box.classList.add('hidden'); game.started = true; }, steps.length * 450);
+
+// ================= M-01 靶場射擊 =================
+function rangeStart(){
+  const rails = [0, 1, 2, 3].map(k => `<div class="rg-rail" style="top:${20 + k * 80 + 70}px"></div>`).join('');
+  document.getElementById('gameStage').innerHTML =
+    `<div class="hud-prompt"><div class="hp-label" id="rgLabel"></div><div class="hp-word" id="rgAsk"></div>`
+    + `<div class="timebar"><div id="rgTimer"></div></div></div>`
+    + `<div class="range" id="range"><div class="rg-grid"></div>${rails}<div class="rg-msg" id="rgMsg"></div></div>`;
+  const range = document.getElementById('range');
+  // 打到空的地方也有彈著點，只是沒有分數
+  range.addEventListener('click', ev=>{
+    if(!game.started || ev.target.closest('.rg-target')) return;
+    const r = range.getBoundingClientRect();
+    rangeImpact(ev.clientX - r.left, ev.clientY - r.top, false);
+    sfx('shot');
+  });
+  game.tick = rangeTick;
+  rangeQuestion();
+  opsCountdown(range);
 }
-function fishQuestion(){
+function rangeImpact(x, y, good){
+  const range = document.getElementById('range');
+  if(!range) return;
+  const el = document.createElement('span');
+  el.className = 'rg-impact' + (good ? ' good' : '');
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  range.appendChild(el);
+  setTimeout(()=> el.remove(), 500);
+}
+function rangeQuestion(){
   const w = game.words[game.i];
   const q = makeQuestion(w, gameDir === 'zh' ? 'zh2en' : 'en2zh', gameDistractorPool());
-  game.q = { w, q, left: FISH_TIME, locked:false, wrongTaps:0 };
-  document.getElementById('fishAskLabel').textContent = gameDir === 'zh' ? '釣起這個意思的英文' : '釣起這個字的中文';
-  const ask = document.getElementById('fishAsk');
+  game.q = { w, q, left: RANGE_TIME, locked:false };
+  document.getElementById('rgLabel').textContent = gameDir === 'zh' ? `TARGET ${game.i + 1}/${game.words.length} ・ 擊中這個意思的英文` : `TARGET ${game.i + 1}/${game.words.length} ・ 擊中這個字的中文`;
+  const ask = document.getElementById('rgAsk');
   ask.innerHTML = gameDir === 'zh' ? esc(w.zh) : `${esc(w.en)} ${sayBtn(w.en, true)}`;
-  replay(ask, 'pop-in');
-  const msg = document.getElementById('fishMsg');
-  msg.textContent = ''; msg.className = 'fish-msg';
-  const pond = document.getElementById('pond');
-  pond.querySelectorAll('.fish').forEach(el => el.remove());
-  const W = pond.clientWidth;
+  replay(ask, 'glitch-in');
+  const msg = document.getElementById('rgMsg');
+  msg.textContent = ''; msg.className = 'rg-msg';
+  const range = document.getElementById('range');
+  range.querySelectorAll('.rg-target').forEach(el => el.remove());
+  const W = range.clientWidth;
   const speed = Math.min(1.6, Math.max(0.8, W / 360));
   const lanes = shuffle([0, 1, 2, 3]);
-  game.fish = q.options.map((opt, k)=>{
+  game.targets = q.options.map((opt, k)=>{
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'fish enter';
-    const dir = Math.random() < 0.5 ? 1 : -1;
-    el.classList.toggle('right', dir > 0);
-    el.innerHTML = `<span class="fish-body"><span class="fish-wiggle" style="animation-delay:-${(k * 0.17).toFixed(2)}s">${FISH_EMOJI[k % FISH_EMOJI.length]}</span></span>`
-      + `<span class="fish-label">${esc(opt)}</span>`;
+    el.className = 'rg-target';
+    el.innerHTML = `<span class="t-wrap"><span class="t-face"></span><span class="t-label">${esc(opt)}</span></span>`;
     if(opt === q.correctText) el.dataset.ok = '1';
-    pond.appendChild(el);
-    const fw = el.offsetWidth;
-    const f = { el, w: fw, y: 62 + lanes[k] * 66, v: dir * (26 + Math.random() * 24) * speed,
-      x: Math.random() * Math.max(1, W - fw), ok: opt === q.correctText, wrong:false, caught:false,
-      ph: Math.random() * 6.28, t:0, x0:0, y0:0, splashed:false };
-    el.style.transform = `translate(${f.x}px, ${f.y}px)`;
-    el.addEventListener('click', ()=> fishTap(f));
-    return f;
+    range.appendChild(el);
+    const tw = el.offsetWidth;
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    const t = { el, w: tw, y: 20 + lanes[k] * 80, v: dir * (30 + Math.random() * 28) * speed,
+      x: Math.random() * Math.max(1, W - tw), ok: opt === q.correctText, dead:false };
+    el.style.transform = `translate(${t.x}px, ${t.y}px)`;
+    el.addEventListener('click', ev=>{ ev.stopPropagation(); rangeShoot(t, ev); });
+    return t;
   });
   gameHud();
 }
-function fishTick(dt, now){
+function rangeTick(dt){
   const g = game.q;
-  const pond = document.getElementById('pond');
-  if(!g || !pond) return;
-  const W = pond.clientWidth;
-  const line = document.getElementById('fishLine');
-  const hook = document.getElementById('fishHook');
-  let hooked = null;
-  game.fish.forEach(f=>{
-    let drawY;
-    if(f.caught){
-      // 被釣起來：沿著釣線拉到釣竿尖端，出水時濺起水花
-      f.t += dt;
-      const p = Math.min(1, f.t / 0.65);
-      const e = 1 - Math.pow(1 - p, 3);
-      f.x = f.x0 + (ROD_TIP.x - f.w / 2 - f.x0) * e;
-      drawY = f.y0 + (ROD_TIP.y + 6 - f.y0) * e;
-      f.el.style.opacity = Math.max(0, 1 - Math.max(0, f.t - 0.55) / 0.3);
-      if(!f.splashed && drawY < WATER_Y){
-        f.splashed = true;
-        floatFx(pond, '💦', f.x + f.w / 2 - 12, WATER_Y - 22, 'splash');
-      }
-      hooked = { x: f.x + f.w / 2, y: drawY + 4 };
-    } else {
-      // 碰到池邊就轉頭往回游：游出畫面再從另一邊出來的話，字會被切掉一半
-      f.x += f.v * dt;
-      if(f.v > 0 && f.x > W - f.w){ f.x = Math.max(0, W - f.w); f.v = -f.v; f.el.classList.remove('right'); }
-      else if(f.v < 0 && f.x < 0){ f.x = 0; f.v = -f.v; f.el.classList.add('right'); }
-      drawY = f.y + (reduceMotion ? 0 : Math.sin(now * 2.2 + f.ph) * 3);
-    }
-    f.el.style.transform = `translate(${f.x}px, ${drawY}px)`;
+  const range = document.getElementById('range');
+  if(!g || !range) return;
+  const W = range.clientWidth;
+  game.targets.forEach(t=>{
+    if(t.hit) return;
+    // 碰到邊就折返：滑出畫面再從另一邊出來的話，字會被切掉一半
+    t.x += t.v * dt;
+    if(t.v > 0 && t.x > W - t.w){ t.x = Math.max(0, W - t.w); t.v = -t.v; }
+    else if(t.v < 0 && t.x < 0){ t.x = 0; t.v = -t.v; }
+    t.el.style.transform = `translate(${t.x}px, ${t.y}px)`;
   });
-  // 釣線：平常垂一個鉤子在水裡晃，釣到魚時拉著魚
-  if(line && hook){
-    const hx = hooked ? hooked.x : ROD_TIP.x + 16 + (reduceMotion ? 0 : Math.sin(now * 1.3) * 3);
-    const hy = hooked ? hooked.y : 78 + (reduceMotion ? 0 : Math.sin(now * 1.7) * 4);
-    line.setAttribute('x2', hx.toFixed(1));
-    line.setAttribute('y2', hy.toFixed(1));
-    hook.setAttribute('transform', `translate(${hx.toFixed(1)},${hy.toFixed(1)})`);
-    hook.style.opacity = hooked ? 0 : 1;
-  }
   if(!g.locked && game.started){
     g.left -= dt;
-    const bar = document.getElementById('fishTimer');
+    const bar = document.getElementById('rgTimer');
     if(bar){
-      bar.style.width = Math.max(0, g.left / FISH_TIME * 100) + '%';
-      bar.classList.toggle('low', g.left < 5);
+      bar.style.width = Math.max(0, g.left / RANGE_TIME * 100) + '%';
+      bar.classList.toggle('low', g.left < 4);
     }
-    if(g.left <= 0) fishTimeout();
+    if(g.left <= 0) rangeTimeout();
   }
 }
-function fishLoseHeart(){
-  game.hearts -= 1;
+function rangeLoseShield(){
+  game.shields -= 1;
   gameMiss(game.q.w);
   addCombo(false);
-  buzz(80);
+  buzz(90);
   gameHud();
-  replay(document.querySelector('#gameStats .hearts'), 'shake');
+  replay(document.querySelector('#gameStats .shields'), 'shake');
+  replay(document.getElementById('range'), 'alarm');
 }
-function fishReveal(){
-  game.fish.forEach(f => { if(f.ok) f.el.classList.add('reveal'); });
-}
-function fishTap(f){
+function rangeShoot(t, ev){
   const g = game.q;
-  if(!g || g.locked || f.wrong || f.caught || !game.running || !game.started) return;
-  const msg = document.getElementById('fishMsg');
-  const pond = document.getElementById('pond');
-  if(f.ok){
+  if(!g || g.locked || t.dead || t.hit || !game.running || !game.started) return;
+  const range = document.getElementById('range');
+  const msg = document.getElementById('rgMsg');
+  const rr = range.getBoundingClientRect();
+  const face = t.el.querySelector('.t-face');
+  const fr = face.getBoundingClientRect();
+  // 用手指點的位置；程式觸發的點擊沒有座標，就打在靶心附近
+  const hasXY = ev && (ev.clientX || ev.clientY);
+  const px = hasXY ? ev.clientX : fr.left + fr.width / 2 + (Math.random() * 10 - 5);
+  const py = hasXY ? ev.clientY : fr.top + fr.height / 2 + (Math.random() * 10 - 5);
+  sfx('shot');
+  if(t.ok){
     g.locked = true;
-    f.caught = true;
-    f.x0 = f.x; f.y0 = f.y;
-    f.el.classList.add('caught');
+    t.hit = true;
+    const hole = document.createElement('span');
+    hole.className = 't-hole';
+    hole.style.left = Math.max(4, Math.min(fr.width - 4, px - fr.left)) + 'px';
+    hole.style.top = Math.max(4, Math.min(fr.height - 4, py - fr.top)) + 'px';
+    face.appendChild(hole);
+    rangeImpact(px - rr.left, py - rr.top, true);
+    gameLater(()=> t.el.classList.add('hit'), 140);
     const clean = !game.missed.includes(g.w);
-    addCombo(clean);
-    const bonus = Math.ceil(Math.max(0, g.left));
-    const comboBonus = clean && game.combo >= 2 ? Math.min(20, 5 * (game.combo - 1)) : 0;
-    const pts = 10 + bonus + comboBonus;
+    const up = addCombo(clean);
+    const pts = (100 + Math.round(Math.max(0, g.left) * 10)) * (clean ? comboMult() : 1);
     game.score += pts;
-    if(clean) game.got += 1;
+    if(clean) game.hits += 1;
     game.results[game.i] = clean ? 'ok' : 'meh';
-    floatFx(pond, `+${pts}`, f.x + f.w / 2 - 18, f.y - 6, 'pts');
-    msg.textContent = comboBonus ? `🔥 連續 ${game.combo} 條！+${pts}` : (clean ? `🎉 釣到了！+${pts}` : `釣到了 +${pts}`);
-    msg.className = 'fish-msg good';
-    replay(msg, 'pop-in');
-    sfx(comboBonus && game.combo >= 3 ? 'combo' : 'good');
-    setTimeout(()=> speak(g.w.en), 250);
+    floatFx(range, `+${pts}`, t.x + t.w / 2 - 22, t.y - 4, 'pts');
+    msg.textContent = up ? `倍率提升 ×${comboMult()}！` : (clean ? 'TARGET DOWN' : '命中');
+    msg.className = 'rg-msg good';
+    replay(msg, 'glitch-in');
+    gameLater(()=> sfx(up ? 'combo' : 'hit'), 60);
+    setTimeout(()=> speak(g.w.en), 260);
     gameHud();
-    gameLater(fishNext, 1150);
+    gameLater(rangeNext, 1050);
   } else {
-    f.wrong = true;
-    g.wrongTaps += 1;
-    f.el.classList.add('wrong');
-    replay(f.el, 'shake');
-    f.v = Math.sign(f.v || 1) * Math.max(Math.abs(f.v) * 2.2, 90);   // 嚇跑了
-    msg.textContent = '😵 不是這條！';
-    msg.className = 'fish-msg bad';
-    replay(msg, 'pop-in');
-    sfx('bad');
-    fishLoseHeart();
-    if(game.hearts <= 0){
+    t.dead = true;
+    rangeImpact(px - rr.left, py - rr.top, false);
+    t.el.classList.add('wrong');
+    replay(t.el, 'shake');
+    t.v = Math.sign(t.v || 1) * Math.max(Math.abs(t.v) * 2.2, 100);
+    msg.textContent = 'MISS ・ 打錯目標';
+    msg.className = 'rg-msg bad';
+    replay(msg, 'glitch-in');
+    gameLater(()=> sfx('miss'), 60);
+    rangeLoseShield();
+    if(game.shields <= 0){
       g.locked = true;
       game.results[game.i] = 'bad';
-      fishReveal();
-      msg.textContent = `💔 愛心用完了，答案是 ${gameDir === 'zh' ? g.w.en : g.w.zh}`;
+      rangeReveal();
+      msg.textContent = `護盾歸零 ・ 答案是 ${gameDir === 'zh' ? g.w.en : g.w.zh}`;
       gameHud();
-      gameLater(gameFinish, 1800);
+      gameLater(()=> gameFinish(true), 1800);
     }
   }
 }
-function fishTimeout(){
+function rangeReveal(){ game.targets.forEach(t => { if(t.ok) t.el.classList.add('reveal'); }); }
+function rangeTimeout(){
   const g = game.q;
   g.locked = true;
   game.results[game.i] = 'bad';
-  fishReveal();
-  sfx('bad');
-  fishLoseHeart();
-  const msg = document.getElementById('fishMsg');
-  msg.textContent = `⏰ 時間到！答案是 ${gameDir === 'zh' ? g.w.en : g.w.zh}`;
-  msg.className = 'fish-msg bad';
-  replay(msg, 'pop-in');
-  gameLater(game.hearts > 0 ? fishNext : gameFinish, 1800);
+  rangeReveal();
+  sfx('miss');
+  rangeLoseShield();
+  const msg = document.getElementById('rgMsg');
+  msg.textContent = `TIME OUT ・ 答案是 ${gameDir === 'zh' ? g.w.en : g.w.zh}`;
+  msg.className = 'rg-msg bad';
+  replay(msg, 'glitch-in');
+  gameLater(game.shields > 0 ? rangeNext : ()=> gameFinish(true), 1800);
 }
-function fishNext(){
+function rangeNext(){
   game.i += 1;
-  if(game.i >= game.words.length) gameFinish();
-  else fishQuestion();
+  if(game.i >= game.words.length) gameFinish(false);
+  else rangeQuestion();
 }
 
-// ---- 🧩 配對翻牌 ----
-function matchStart(){
-  const cards = shuffle(game.words.flatMap((w, k)=>[
-    { k, side:'en', text: w.en }, { k, side:'zh', text: w.zh }]));
-  const stage = document.getElementById('gameStage');
-  stage.innerHTML = `<div class="match-grid" id="matchGrid"></div>`
-    + `<div class="flash-tip">一次翻兩張：英文和它的中文是一對</div>`;
-  const grid = document.getElementById('matchGrid');
-  cards.forEach((c, idx)=>{
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = 'match-card deal ' + c.side;
-    el.style.animationDelay = (idx * 35) + 'ms';
-    el.dataset.k = c.k;
-    el.dataset.side = c.side;
-    el.setAttribute('aria-label', '蓋著的牌');
-    el.innerHTML = `<span class="mc-inner"><span class="mc-face mc-back"><span class="mc-logo">?</span></span>`
-      + `<span class="mc-face mc-front"><small>${c.side === 'en' ? 'EN' : '中'}</small><span class="mc-text">${esc(c.text)}</span></span></span>`;
-    el.addEventListener('click', ()=> matchFlip(el, c));
-    grid.appendChild(el);
-  });
-  gameEvery(gameHud, 500);   // 計時
+// ================= M-02 閃電判斷 =================
+function blitzStart(){
+  document.getElementById('gameStage').innerHTML =
+    `<div class="bz-top"><div class="bz-time" id="bzTime">${GAME_INFO.blitz.secs}</div><div class="timebar"><div id="bzTimer"></div></div></div>`
+    + `<div class="bz-zone" id="bzZone"><div class="bz-side left">✗ 不對</div><div class="bz-side right">對 ✓</div></div>`
+    + `<div class="bz-fb" id="bzFb"></div>`
+    + `<div class="bz-btns"><button class="bz-btn no" id="bzNo" type="button">✗ 不對</button><button class="bz-btn yes" id="bzYes" type="button">✓ 對</button></div>`
+    + `<div class="flash-tip kbd-tip-row">鍵盤：← 不對、→ 對</div>`;
+  game.bz = { left: GAME_INFO.blitz.secs, k:0, cur:null, correct:0, wrong:0 };
+  document.getElementById('bzNo').addEventListener('click', ()=> blitzAnswer(false));
+  document.getElementById('bzYes').addEventListener('click', ()=> blitzAnswer(true));
+  game.tick = blitzTick;
+  blitzCard();
+  opsCountdown(document.getElementById('bzZone'));
 }
-function matchFlip(el, c){
-  if(!game.running || game.lock || el.classList.contains('open') || el.classList.contains('done')) return;
-  el.classList.add('open');
-  el.setAttribute('aria-label', c.text);
-  sfx('flip');
-  if(c.side === 'en') speak(c.text);
-  game.open.push({ el, c });
-  if(game.open.length < 2) return;
-  game.tries += 1;
-  const [a, b] = game.open;
-  game.open = [];
-  if(a.c.k === b.c.k){
-    a.el.classList.add('done'); b.el.classList.add('done');
-    game.matched += 1;
-    addCombo(true);
-    const grid = document.getElementById('matchGrid');
-    [a.el, b.el].forEach(x => floatFx(grid, '✨', x.offsetLeft + x.offsetWidth / 2 - 12, x.offsetTop + 6, 'spark'));
-    gameLater(()=> sfx(game.combo >= 3 ? 'combo' : 'good'), 120);
-    if(game.matched === game.words.length) gameLater(gameFinish, 900);
+function blitzCard(){
+  const bz = game.bz;
+  const w = game.words[bz.k % game.words.length];
+  bz.k += 1;
+  let truth = Math.random() < 0.5, zh = w.zh;
+  if(!truth){
+    const q = makeQuestion(w, 'en2zh', gameDistractorPool());
+    const fakes = q.options.filter(o => o !== w.zh);
+    if(fakes.length) zh = fakes[Math.floor(Math.random() * fakes.length)];
+    else truth = true;
+  }
+  bz.cur = { w, zh, truth, locked:false };
+  const zone = document.getElementById('bzZone');
+  const card = document.createElement('div');
+  card.className = 'bz-card enter';
+  card.innerHTML = `<div class="bz-tag">CHECK #${String(bz.k).padStart(2, '0')}</div><div class="bz-en">${esc(w.en)}</div>`
+    + `<div class="bz-eq">＝？</div><div class="bz-zh">${esc(zh)}</div>`;
+  zone.appendChild(card);
+  bz.cur.el = card;
+  blitzSwipe(card);
+}
+// 手指（或滑鼠）拖著卡片往左右甩
+function blitzSwipe(card){
+  let sx = null, dx = 0;
+  card.addEventListener('pointerdown', ev=>{
+    if(!game.started) return;
+    sx = ev.clientX; dx = 0;
+    try{ card.setPointerCapture(ev.pointerId); }catch(e){}
+    card.classList.add('drag');
+  });
+  card.addEventListener('pointermove', ev=>{
+    if(sx === null) return;
+    dx = ev.clientX - sx;
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 14}deg)`;
+    document.getElementById('bzZone').dataset.lean = dx > 30 ? 'right' : dx < -30 ? 'left' : '';
+  });
+  const end = ()=>{
+    if(sx === null) return;
+    sx = null;
+    card.classList.remove('drag');
+    document.getElementById('bzZone').dataset.lean = '';
+    if(Math.abs(dx) > 70) blitzAnswer(dx > 0);
+    else card.style.transform = '';
+  };
+  card.addEventListener('pointerup', end);
+  card.addEventListener('pointercancel', end);
+}
+function blitzAnswer(saysTrue){
+  const bz = game.bz;
+  if(!bz || !game.running || !game.started || !bz.cur || bz.cur.locked) return;
+  const cur = bz.cur;
+  cur.locked = true;
+  const right = saysTrue === cur.truth;
+  cur.el.style.transform = '';
+  cur.el.classList.add(saysTrue ? 'fly-right' : 'fly-left', right ? 'good' : 'bad');
+  const fb = document.getElementById('bzFb');
+  const zone = document.getElementById('bzZone');
+  if(right){
+    const up = addCombo(true);
+    const pts = 10 * comboMult();
+    game.score += pts;
+    bz.correct += 1;
+    fb.textContent = up ? `倍率提升 ×${comboMult()}！` : `+${pts}`;
+    fb.className = 'bz-fb good';
+    sfx(up ? 'combo' : 'hit');
+    replay(zone, 'flash-good');
   } else {
     addCombo(false);
-    game.lock = true;
-    gameLater(()=>{
-      a.el.classList.add('nope'); b.el.classList.add('nope');
-      sfx('bad');
-    }, 380);
-    gameLater(()=>{
-      [a.el, b.el].forEach(x => { x.classList.remove('open', 'nope'); x.setAttribute('aria-label', '蓋著的牌'); });
-      game.lock = false;
-    }, 1150);
+    bz.wrong += 1;
+    bz.left -= BLITZ_PENALTY;
+    gameMiss(cur.w);
+    fb.textContent = cur.truth ? `✗ 其實是對的：${cur.w.en} ＝ ${cur.w.zh}` : `✗ ${cur.w.en} 是「${cur.w.zh}」　−${BLITZ_PENALTY} 秒`;
+    fb.className = 'bz-fb bad';
+    sfx('miss');
+    buzz(90);
+    replay(zone, 'alarm');
   }
+  replay(fb, 'glitch-in');
+  const el = cur.el;
+  setTimeout(()=> el.remove(), 400);
   gameHud();
+  if(bz.left > 0) blitzCard();
+}
+function blitzTick(dt){
+  const bz = game.bz;
+  if(!bz || !game.started) return;
+  bz.left -= dt;
+  const t = document.getElementById('bzTime');
+  const bar = document.getElementById('bzTimer');
+  if(t){ t.textContent = Math.max(0, Math.ceil(bz.left)); t.classList.toggle('low', bz.left < 10); }
+  if(bar){ bar.style.width = Math.max(0, bz.left / GAME_INFO.blitz.secs * 100) + '%'; bar.classList.toggle('low', bz.left < 10); }
+  if(bz.left <= 0){ game.tick = null; gameFinish(false); }
 }
 
-// ---- 🔤 拼字 ----
-function spellStart(){
-  document.getElementById('gameStage').innerHTML =
-    `<div class="spell-card"><div class="spell-ask"><div class="spell-zh" id="spellZh"></div><div class="spell-meta" id="spellMeta"></div></div>`
-    + `<div class="spell-slots" id="spellSlots"></div>`
-    + `<div class="spell-msg" id="spellMsg"></div><div class="spell-ex" id="spellEx"></div></div>`
-    + `<div class="spell-tiles" id="spellTiles"></div>`
-    + `<div class="spell-tools"><button class="flash-btn" id="spellBack" type="button">⌫ 退一格</button>`
-    + `<button class="flash-btn" id="spellHint" type="button">💡 提示</button></div>`
-    + `<div class="flash-tip kbd-tip-row">鍵盤也可以直接打字、Backspace 退一格</div>`;
-  document.getElementById('spellBack').addEventListener('click', ()=> spellUndo());
-  document.getElementById('spellHint').addEventListener('click', spellHint);
-  spellQuestion();
-}
+// ================= M-03 密碼破解 =================
+const GLYPHS = '#$%&@*?/<>{}[]=+0123456789';
 const isLetter = ch => /[A-Za-z]/.test(ch);
-function spellQuestion(){
+function decodeStart(){
+  document.getElementById('gameStage').innerHTML =
+    `<div class="dc-term" id="dcTerm"><div class="dc-head"><span>ENCRYPTED FILE <b id="dcNo"></b></span><span class="dc-strikes" id="dcStrikes"></span></div>`
+    + `<div class="dc-clue"><span class="dim small">線索</span><div class="dc-zh" id="dcZh"></div><div class="dc-meta" id="dcMeta"></div></div>`
+    + `<div class="dc-slots" id="dcSlots"></div><div class="dc-msg" id="dcMsg"></div><div class="dc-ex" id="dcEx"></div></div>`
+    + `<div class="dc-keys" id="dcKeys"></div>`
+    + `<div class="dc-tools"><button class="ops-btn" id="dcHint" type="button">🔓 解一格 −30</button>`
+    + `<button class="ops-btn" id="dcSkip" type="button">⏭ 放棄這組</button></div>`
+    + `<div class="flash-tip kbd-tip-row">電腦可以直接用鍵盤打字</div>`;
+  document.getElementById('dcHint').addEventListener('click', decodeHint);
+  document.getElementById('dcSkip').addEventListener('click', ()=>{
+    const sp = game.sp;
+    if(!sp || sp.locked || !game.started) return;
+    decodeFail('已放棄');
+  });
+  // 還沒解開的格子一直跳亂碼
+  if(!reduceMotion) gameEvery(()=>{
+    document.querySelectorAll('#dcSlots .enc').forEach(el => el.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
+  }, 90);
+  decodeQuestion();
+  opsCountdown(document.getElementById('dcTerm'));
+}
+function decodeQuestion(){
   const w = game.words[game.i];
   const chars = [...String(w.en)];
   const letters = chars.filter(isLetter);
-  let order = shuffle(letters.map((ch, id)=>({ ch, id, used:false })));
-  // 洗出來剛好是正確順序就再洗，最多試幾次（像 "aa" 這種怎麼洗都一樣就算了）
-  for(let t = 0; t < 6 && order.map(x=>x.ch).join('') === letters.join(''); t++) order = shuffle(order);
-  game.sp = { w, chars, tiles: order, filled: chars.map(()=> null), wrong:0, locked:false, hinted:false, last:-1 };
-  const zh = document.getElementById('spellZh');
+  // 假字母：不在這個字裡的字母，混 2～3 個進鍵盤
+  const upper = letters.every(c => c === c.toUpperCase());
+  const lowerSet = new Set(letters.map(c => c.toLowerCase()));
+  const pool = 'abcdefghijklmnopqrstuvwxyz'.split('').filter(c => !lowerSet.has(c));
+  const decoys = shuffle(pool).slice(0, letters.length > 10 ? 2 : 3).map(c => upper ? c.toUpperCase() : c);
+  const keys = shuffle(letters.concat(decoys).map(ch => ({ ch, used:false })));
+  game.sp = { w, chars, solved: chars.map(c => !isLetter(c)), keys, strikes:0, hinted:false, hintCount:0, locked:false, just:-1 };
+  document.getElementById('dcNo').textContent = `#${String(game.i + 1).padStart(2, '0')}/${String(game.words.length).padStart(2, '0')}`;
+  const zh = document.getElementById('dcZh');
   zh.textContent = w.zh;
-  replay(zh, 'pop-in');
-  document.getElementById('spellMeta').innerHTML =
+  replay(zh, 'glitch-in');
+  document.getElementById('dcMeta').innerHTML =
     (w.pos && POS_LABEL[w.pos] ? `<span class="flash-pos">${POS_LABEL[w.pos]}</span> ` : '')
     + `${letters.length} 個字母 ${sayBtn(w.en, true)}`;
-  const msg = document.getElementById('spellMsg');
-  msg.textContent = ''; msg.className = 'spell-msg';
-  document.getElementById('spellEx').innerHTML = '';
-  spellRender();
+  const msg = document.getElementById('dcMsg');
+  msg.textContent = ''; msg.className = 'dc-msg';
+  document.getElementById('dcEx').innerHTML = '';
+  decodeRender();
   gameHud();
 }
-function spellRender(state){
+function decodeNextPos(){ return game.sp.solved.findIndex(s => !s); }
+function decodeRender(state){
   const sp = game.sp;
-  const slots = document.getElementById('spellSlots');
-  slots.innerHTML = sp.chars.map((ch, i)=>{
-    if(!isLetter(ch)) return `<span class="slot fixed${ch === ' ' ? ' space' : ''}">${ch === ' ' ? '' : esc(ch)}</span>`;
-    const t = sp.filled[i];
-    const cls = (t ? ' on' : '') + (state ? ' ' + state : '') + (!state && i === sp.last ? ' pop' : '');
-    return `<button class="slot${cls}" type="button" data-i="${i}" style="--d:${i * 45}ms">${t ? esc(t.ch) : ''}</button>`;
+  const cur = decodeNextPos();
+  document.getElementById('dcSlots').innerHTML = sp.chars.map((ch, i)=>{
+    if(!isLetter(ch)) return `<span class="dslot fixed${ch === ' ' ? ' space' : ''}">${ch === ' ' ? '' : esc(ch)}</span>`;
+    if(sp.solved[i]) return `<span class="dslot ok${state ? ' ' + state : ''}${i === sp.just ? ' just' : ''}">${esc(ch)}</span>`;
+    return `<span class="dslot enc${i === cur && !sp.locked ? ' cur' : ''}">${reduceMotion ? '•' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]}</span>`;
   }).join('');
-  slots.querySelectorAll('button.slot').forEach(b => b.addEventListener('click', ()=> spellUndo(Number(b.dataset.i))));
-  const tiles = document.getElementById('spellTiles');
-  tiles.innerHTML = sp.tiles.map((t, k)=>
-    `<button class="tile" type="button" data-k="${k}"${t.used ? ' disabled' : ''}>${esc(t.ch)}</button>`).join('');
-  tiles.querySelectorAll('.tile').forEach(b => b.addEventListener('click', ()=> spellPut(sp.tiles[Number(b.dataset.k)])));
-  sp.last = -1;
+  sp.just = -1;
+  document.getElementById('dcStrikes').innerHTML = 'ALERT ' + [0, 1, 2].map(k => `<i class="${k < sp.strikes ? 'on' : ''}"></i>`).join('');
+  const keys = document.getElementById('dcKeys');
+  keys.innerHTML = sp.keys.map((t, k)=>
+    `<button class="dkey" type="button" data-k="${k}"${t.used ? ' disabled' : ''}>${esc(t.ch)}</button>`).join('');
+  keys.querySelectorAll('.dkey').forEach(b => b.addEventListener('click', ()=> decodeKey(sp.keys[Number(b.dataset.k)], b)));
 }
-function spellNextSlot(){
+function decodeKey(key, btn){
   const sp = game.sp;
-  return sp.chars.findIndex((ch, i)=> isLetter(ch) && !sp.filled[i]);
+  if(!game.running || !game.started || !sp || sp.locked || !key || key.used) return;
+  const p = decodeNextPos();
+  if(p < 0) return;
+  if(key.ch === sp.chars[p] || key.ch.toLowerCase() === sp.chars[p].toLowerCase()){
+    key.used = true;
+    sp.solved[p] = true;
+    sp.just = p;
+    sfx('lock');
+    decodeRender();
+    if(decodeNextPos() < 0) decodeSuccess();
+  } else decodeWrong(btn);
 }
-function spellPut(tile){
+function decodeWrong(btn){
   const sp = game.sp;
-  if(!game.running || !sp || sp.locked || !tile || tile.used) return;
-  const i = spellNextSlot();
-  if(i < 0) return;
-  sp.filled[i] = tile; tile.used = true;
-  sp.last = i;
-  sfx('pop');
-  spellRender();
-  if(spellNextSlot() < 0) spellCheck();
+  sp.strikes += 1;
+  gameMiss(sp.w);
+  sfx('miss');
+  buzz(80);
+  const msg = document.getElementById('dcMsg');
+  msg.textContent = `ACCESS DENIED　（還能錯 ${DECODE_STRIKES - sp.strikes} 次）`;
+  msg.className = 'dc-msg bad';
+  replay(msg, 'glitch-in');
+  replay(document.getElementById('dcTerm'), 'alarm');
+  if(sp.strikes >= DECODE_STRIKES){ decodeFail('解碼失敗'); return; }
+  decodeRender();
+  const b = btn && document.querySelector(`#dcKeys .dkey[data-k="${btn.dataset.k}"]`);
+  if(b) replay(b, 'bad');
 }
-// 點某一格：那一格的字母放回去；沒指定就退最後一格
-function spellUndo(i){
+function decodeHint(){
   const sp = game.sp;
-  if(!game.running || !sp || sp.locked) return;
-  if(i === undefined){
-    for(let j = sp.chars.length - 1; j >= 0; j--) if(sp.filled[j]){ i = j; break; }
-  }
-  if(i === undefined || !sp.filled[i]) return;
-  sp.filled[i].used = false;
-  sp.filled[i] = null;
-  sfx('flip');
-  spellRender();
-}
-function spellHint(){
-  const sp = game.sp;
-  if(!game.running || !sp || sp.locked) return;
-  // 從第一個「空的或放錯的」格子開始清掉，把正確的字母放進去
-  const j = sp.chars.findIndex((ch, i)=> isLetter(ch) && (!sp.filled[i] || sp.filled[i].ch !== ch));
-  if(j < 0) return;
-  for(let i = j; i < sp.chars.length; i++){
-    if(sp.filled[i]){ sp.filled[i].used = false; sp.filled[i] = null; }
-  }
-  const t = sp.tiles.find(x => !x.used && x.ch === sp.chars[j]);
-  if(!t) return;
-  sp.filled[j] = t; t.used = true;
+  if(!game.running || !game.started || !sp || sp.locked) return;
+  const p = decodeNextPos();
+  if(p < 0) return;
+  const key = sp.keys.find(t => !t.used && t.ch.toLowerCase() === sp.chars[p].toLowerCase());
+  if(key) key.used = true;
+  sp.solved[p] = true;
+  sp.just = p;
   sp.hinted = true;
-  sp.last = j;
+  sp.hintCount += 1;
   game.hints += 1;
-  sfx('pop');
-  spellRender();
-  if(spellNextSlot() < 0) spellCheck();
+  gameMiss(sp.w);
+  sfx('click');
+  decodeRender();
+  if(decodeNextPos() < 0) decodeSuccess();
 }
-function spellCheck(){
+function decodeSuccess(){
   const sp = game.sp;
-  const guess = sp.chars.map((ch, i)=> isLetter(ch) ? sp.filled[i].ch : ch).join('');
-  const msg = document.getElementById('spellMsg');
-  if(guess === sp.w.en){
-    sp.locked = true;
-    const clean = !sp.wrong && !sp.hinted;
-    if(!sp.wrong) game.got += 1;
-    if(!clean) gameMiss(sp.w);
-    addCombo(clean);
-    const pts = clean ? 10 + (game.combo >= 2 ? Math.min(10, 2 * (game.combo - 1)) : 0) : 5;
-    game.score += pts;
-    game.results[game.i] = clean ? 'ok' : 'meh';
-    msg.textContent = clean && game.combo >= 2 ? `🔥 連續 ${game.combo} 個！+${pts}` : `✅ 拼對了！+${pts}`;
-    msg.className = 'spell-msg good';
-    replay(msg, 'pop-in');
-    if(sp.w.sentence) document.getElementById('spellEx').innerHTML = '📖 ' + exampleHTML(sp.w);
-    spellRender('ok');
-    sfx(clean && game.combo >= 3 ? 'combo' : 'good');
-    setTimeout(()=> speak(sp.w.en), 200);
-    gameHud();
-    gameLater(spellNext, sp.w.sentence ? 1900 : 1200);
+  sp.locked = true;
+  const clean = !sp.strikes && !sp.hinted;
+  const up = addCombo(clean);
+  // 每組 100 分起跳：錯一次扣 25、解一格扣 30，最少 10 分；完美破解才乘倍率
+  const base = Math.max(10, 100 - 25 * sp.strikes - 30 * sp.hintCount);
+  const pts = base * (clean ? comboMult() : 1);
+  sp.base = base;
+  game.score += pts;
+  game.hits += 1;
+  game.results[game.i] = clean ? 'ok' : 'meh';
+  const msg = document.getElementById('dcMsg');
+  msg.textContent = up ? `ACCESS GRANTED ・ 倍率 ×${comboMult()}　+${pts}` : `ACCESS GRANTED　+${pts}`;
+  msg.className = 'dc-msg good';
+  replay(msg, 'glitch-in');
+  if(sp.w.sentence) document.getElementById('dcEx').innerHTML = exampleHTML(sp.w);
+  decodeRender('win');
+  sfx(up ? 'combo' : 'hit');
+  setTimeout(()=> speak(sp.w.en), 200);
+  gameHud();
+  gameLater(decodeNext, sp.w.sentence ? 2000 : 1300);
+}
+function decodeFail(why){
+  const sp = game.sp;
+  sp.locked = true;
+  sp.base = 0;
+  addCombo(false);
+  gameMiss(sp.w);
+  game.results[game.i] = 'bad';
+  sp.solved = sp.solved.map(()=> true);
+  const msg = document.getElementById('dcMsg');
+  msg.textContent = `${why} ・ 答案是 ${sp.w.en}`;
+  msg.className = 'dc-msg bad';
+  replay(msg, 'glitch-in');
+  decodeRender('reveal');
+  if(sp.w.sentence) document.getElementById('dcEx').innerHTML = exampleHTML(sp.w);
+  gameHud();
+  gameLater(decodeNext, 2400);
+}
+function decodeNext(){
+  game.decodeBase = (game.decodeBase || 0) + (game.sp.base || 0);
+  game.i += 1;
+  if(game.i >= game.words.length) gameFinish(false);
+  else decodeQuestion();
+}
+
+// ================= M-04 證據配對 =================
+function evidenceStart(){
+  document.getElementById('gameStage').innerHTML =
+    `<div class="ev-top"><span class="ev-wave" id="evWave"></span><div class="timebar"><div id="evTimer"></div></div><span class="ev-time" id="evTime"></span></div>`
+    + `<div class="ev-board" id="evBoard"><svg class="ev-lines" id="evLines" aria-hidden="true"></svg>`
+    + `<div class="ev-col" id="evLeft"></div><div class="ev-col" id="evRight"></div></div>`
+    + `<div class="flash-tip">點一張英文，再點它的中文（反過來也可以）</div>`;
+  game.ev = { waves: evidenceWaves(game.words), wave:0, left: GAME_INFO.evidence.secs, sel:null, linked:[], pairs:0, wrongs:0, done:0, timeout:false };
+  game.tick = evidenceTick;
+  evidenceWave();
+  opsCountdown(document.getElementById('evBoard'));
+}
+function evidenceWave(){
+  const ev = game.ev;
+  const words = ev.waves[ev.wave];
+  ev.sel = null; ev.linked = []; ev.done = 0;
+  document.getElementById('evWave').textContent = `CASE ${ev.wave + 1}/${ev.waves.length}`;
+  document.getElementById('evLines').innerHTML = '';
+  const mk = (w, side, k)=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `ev-card ${side} deal`;
+    b.style.animationDelay = (k * 50) + 'ms';
+    b.dataset.en = w.en;
+    b.dataset.side = side;
+    b.innerHTML = `<span class="ev-code">${side === 'en' ? 'E' : 'C'}-${String(k + 1).padStart(2, '0')}</span>`
+      + `<span class="ev-text">${esc(side === 'en' ? w.en : w.zh)}</span><span class="ev-pin"></span>`;
+    b.addEventListener('click', ()=> evidencePick(b, w));
+    return b;
+  };
+  const L = document.getElementById('evLeft'), R = document.getElementById('evRight');
+  L.innerHTML = ''; R.innerHTML = '';
+  shuffle(words.slice()).forEach((w, k)=> L.appendChild(mk(w, 'en', k)));
+  shuffle(words.slice()).forEach((w, k)=> R.appendChild(mk(w, 'zh', k)));
+  gameHud();
+}
+function evidencePin(el){
+  const board = document.getElementById('evBoard').getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const left = el.dataset.side === 'en';
+  return { x: (left ? r.right - 6 : r.left + 6) - board.left, y: r.top + r.height / 2 - board.top };
+}
+function evidenceDrawLines(){
+  const svg = document.getElementById('evLines');
+  if(!svg || !game.ev) return;
+  svg.innerHTML = game.ev.linked.map(([a, b])=>{
+    const p = evidencePin(a), q = evidencePin(b);
+    const mx = (p.x + q.x) / 2;
+    return `<path d="M${p.x.toFixed(1)} ${p.y.toFixed(1)} C${mx.toFixed(1)} ${(p.y + 14).toFixed(1)}, ${mx.toFixed(1)} ${(q.y + 14).toFixed(1)}, ${q.x.toFixed(1)} ${q.y.toFixed(1)}"/>`;
+  }).join('');
+}
+window.addEventListener('resize', ()=>{ if(game.running && game.kind === 'evidence') evidenceDrawLines(); });
+function evidencePick(el, w){
+  const ev = game.ev;
+  if(!ev || !game.running || !game.started || el.classList.contains('linked') || ev.busy) return;
+  sfx('click');
+  if(!ev.sel || ev.sel.dataset.side === el.dataset.side){
+    if(ev.sel) ev.sel.classList.remove('sel');
+    ev.sel = (ev.sel === el) ? null : el;
+    if(ev.sel) el.classList.add('sel');
     return;
   }
-  sp.wrong += 1;
-  gameMiss(sp.w);
-  addCombo(false);
-  spellRender('bad');
-  replay(document.getElementById('spellSlots'), 'shake');
-  sfx('bad');
-  buzz(80);
-  if(sp.wrong >= 2){
-    // 錯兩次就公布答案，換下一題，不要卡在同一個字
-    sp.locked = true;
-    game.results[game.i] = 'bad';
-    sp.chars.forEach((ch, i)=>{ if(isLetter(ch)) sp.filled[i] = { ch }; });
-    msg.textContent = `答案是 ${sp.w.en}`; msg.className = 'spell-msg bad';
-    replay(msg, 'pop-in');
-    gameLater(()=>{
-      spellRender('reveal');
-      if(sp.w.sentence) document.getElementById('spellEx').innerHTML = '📖 ' + exampleHTML(sp.w);
-    }, 500);
-    gameHud();
-    gameLater(spellNext, 2400);
+  const a = ev.sel;
+  ev.sel = null;
+  a.classList.remove('sel');
+  const board = document.getElementById('evBoard');
+  if(a.dataset.en === el.dataset.en){
+    const [l, r] = a.dataset.side === 'en' ? [a, el] : [el, a];
+    l.classList.add('linked'); r.classList.add('linked');
+    ev.linked.push([l, r]);
+    evidenceDrawLines();
+    const up = addCombo(true);
+    const pts = 50 * comboMult();
+    game.score += pts;
+    ev.pairs += 1; ev.done += 1;
+    const p = evidencePin(r);
+    floatFx(board, `+${pts}`, p.x - 10, p.y - 26, 'pts');
+    sfx(up ? 'combo' : 'lock');
+    if(ev.done === ev.waves[ev.wave].length){
+      ev.busy = true;
+      gameLater(()=>{
+        ev.busy = false;
+        if(ev.wave + 1 < ev.waves.length){
+          ev.wave += 1;
+          sfx('go');
+          evidenceWave();
+        } else gameFinish(false);
+      }, 700);
+    }
   } else {
-    msg.textContent = '不對喔，再拼一次'; msg.className = 'spell-msg bad';
-    replay(msg, 'pop-in');
-    sp.locked = true;
-    gameHud();
-    gameLater(()=>{
-      sp.tiles.forEach(t => t.used = false);
-      sp.filled = sp.chars.map(()=> null);
-      sp.locked = false;
-      spellRender();
-    }, 800);
+    addCombo(false);
+    ev.wrongs += 1;
+    ev.left -= EVIDENCE_PENALTY;
+    const wrongWord = game.words.find(x => x.en === (a.dataset.side === 'en' ? a.dataset.en : el.dataset.en));
+    gameMiss(wrongWord);
+    [a, el].forEach(x => replay(x, 'bad'));
+    const p = evidencePin(el);
+    floatFx(board, `−${EVIDENCE_PENALTY}s`, p.x - 14, p.y - 26, 'penalty');
+    sfx('miss');
+    buzz(80);
   }
+  gameHud();
 }
-function spellNext(){
-  game.i += 1;
-  if(game.i >= game.words.length) gameFinish();
-  else spellQuestion();
+function evidenceTick(dt){
+  const ev = game.ev;
+  if(!ev || !game.started) return;
+  if(!ev.busy) ev.left -= dt;
+  const t = document.getElementById('evTime');
+  const bar = document.getElementById('evTimer');
+  if(t){ t.textContent = fmtSecs(ev.left); t.classList.toggle('low', ev.left < 15); }
+  if(bar){ bar.style.width = Math.max(0, ev.left / GAME_INFO.evidence.secs * 100) + '%'; bar.classList.toggle('low', ev.left < 15); }
+  if(ev.left <= 0){ ev.timeout = true; game.tick = null; gameFinish(true); }
 }
+
+// ---- 鍵盤 ----
 document.addEventListener('keydown', ev=>{
-  if(gameScreen.classList.contains('hidden') || game.kind !== 'spell' || !game.running || !game.sp) return;
+  if(gameScreen.classList.contains('hidden') || !game.running) return;
   if(ev.ctrlKey || ev.metaKey || ev.altKey) return;
   if(ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
-  if(ev.key === 'Backspace'){ ev.preventDefault(); spellUndo(); return; }
-  if(ev.key.length === 1 && isLetter(ev.key)){
+  if(game.kind === 'blitz' && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')){
+    ev.preventDefault();
+    blitzAnswer(ev.key === 'ArrowRight');
+  } else if(game.kind === 'decode' && ev.key.length === 1 && isLetter(ev.key) && game.sp){
+    ev.preventDefault();
     const sp = game.sp;
-    const t = sp.tiles.find(x => !x.used && x.ch === ev.key)
-           || sp.tiles.find(x => !x.used && x.ch.toLowerCase() === ev.key.toLowerCase());
-    if(t){ ev.preventDefault(); spellPut(t); }
+    const p = decodeNextPos();
+    if(p < 0) return;
+    const want = sp.chars[p].toLowerCase();
+    if(ev.key.toLowerCase() === want){
+      decodeKey(sp.keys.find(t => !t.used && t.ch.toLowerCase() === want), null);
+    } else {
+      // 打錯字母：鍵盤上有這個鍵就讓它閃紅
+      const k = sp.keys.findIndex(t => !t.used && t.ch.toLowerCase() === ev.key.toLowerCase());
+      if(game.started && !sp.locked) decodeWrong(k >= 0 ? { dataset:{ k: String(k) } } : null);
+    }
   }
 });
 
-// ---- 結算 ----
-function clearConfetti(){ document.querySelectorAll('.confetti').forEach(el => el.remove()); }
-function confetti(){
-  if(reduceMotion) return;
-  clearConfetti();
-  const box = document.createElement('div');
-  box.className = 'confetti';
-  box.setAttribute('aria-hidden', 'true');
-  const colors = ['#E8604C', '#F2B632', '#2E8B57', '#3A6EA5', '#9B59B6', '#FF8FB1'];
-  for(let k = 0; k < 42; k++){
-    const p = document.createElement('i');
-    p.style.left = (Math.random() * 100) + '%';
-    p.style.background = colors[k % colors.length];
-    p.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
-    p.style.animationDuration = (1.8 + Math.random() * 1.2).toFixed(2) + 's';
-    p.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
-    p.style.setProperty('--dx', (Math.random() * 80 - 40).toFixed(0) + 'px');
-    box.appendChild(p);
-  }
-  document.body.appendChild(box);
-  setTimeout(()=> box.remove(), 3400);   // 不放進 game.timers：結算後 gameStop 不能把它停在半空中
-}
-function gameFinish(){
+// ---- 任務報告 ----
+function gameFinish(failed){
   gameStop();
-  const kind = game.kind, n = game.words.length;
-  const secs = Math.max(1, Math.round((Date.now() - game.startAt) / 1000));
-  let big, ratio, stats, record;
-  if(kind === 'fish'){
-    big = game.hearts <= 0 ? '愛心用完了！' : `釣到 ${game.got} / ${n} 條`;
-    ratio = game.got / n;
-    stats = [['得分', game.score], ['一次就釣對', `${game.got} / ${n}`], ['最多連續', game.maxCombo]];
-    record = saveGameBest('fish', { score: game.score });
-  } else if(kind === 'match'){
-    big = `${n} 對全部配完！`;
-    ratio = game.tries <= n + 2 ? 1 : game.tries <= n * 2 ? 0.7 : 0.3;
-    stats = [['翻牌次數', game.tries], ['用時', fmtSecs(secs)], ['最多連續', game.maxCombo]];
-    record = saveGameBest('match', { tries: game.tries, secs, n });
+  const kind = game.kind, info = GAME_INFO[kind];
+  let p, title, stats, metric = {}, xp;
+  const n = game.words.length;
+  if(kind === 'range'){
+    p = game.hits / n;
+    title = failed ? '護盾歸零' : `命中 ${game.hits} / ${n}`;
+    const shots = game.results.filter(Boolean).length;
+    stats = [['命中率', shots ? Math.round(game.hits / shots * 100) + '%' : '0%'], ['最高連擊', game.maxCombo], ['剩餘護盾', Math.max(0, game.shields)]];
+    metric.hits = game.hits;
+    xp = game.hits * info.xpEach;
+  } else if(kind === 'blitz'){
+    const bz = game.bz, tot = bz.correct + bz.wrong;
+    const acc = tot ? bz.correct / tot : 0;
+    p = acc * Math.min(1, bz.correct / 25);
+    title = `答對 ${bz.correct} 題`;
+    stats = [['正確率', Math.round(acc * 100) + '%'], ['答錯', bz.wrong], ['最高連擊', game.maxCombo]];
+    metric.correct = bz.correct;
+    xp = bz.correct * info.xpEach;
+  } else if(kind === 'decode'){
+    const base = game.decodeBase || 0;
+    p = base / (100 * n);
+    title = `破解 ${game.hits} / ${n} 組`;
+    stats = [['完美破解', game.results.filter(r => r === 'ok').length], ['用了解一格', game.hints], ['最高連擊', game.maxCombo]];
+    metric.solved = game.hits;
+    xp = game.hits * info.xpEach;
   } else {
-    big = `拼對 ${game.got} / ${n} 個`;
-    ratio = (game.results.filter(r => r === 'ok').length + 0.5 * game.results.filter(r => r === 'meh').length) / n;
-    stats = [['得分', game.score], ['用了提示', `${game.hints} 次`], ['最多連續', game.maxCombo]];
-    record = saveGameBest('spell', { score: game.score });
+    const ev = game.ev;
+    const bonus = ev.timeout ? 0 : Math.floor(Math.max(0, ev.left)) * 10;
+    game.score += bonus;
+    p = (ev.pairs / n) * (ev.pairs / Math.max(1, ev.pairs + ev.wrongs)) * (ev.timeout ? 0.85 : 1);
+    title = ev.timeout ? `時間到：整理 ${ev.pairs} / ${n} 組` : `${n} 組證據全部歸檔`;
+    stats = [['配錯', ev.wrongs], ['剩餘時間', ev.timeout ? '0:00' : fmtSecs(ev.left)], ['時間加分', bonus]];
+    metric.pairs = ev.pairs;
+    xp = ev.pairs * info.xpEach;
   }
-  const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
-  const best = bestText(kind);
-  const review = kind === 'match' ? game.words : game.missed;
-  const reviewTitle = kind === 'match' ? '這一局的單字' : '要再看看的字';
+  xp += Math.min(40, game.maxCombo * 2);
+  const grade = p >= 0.95 ? 'S' : p >= 0.8 ? 'A' : p >= 0.6 ? 'B' : 'C';
+  const rec = opsRecord({ kind, score: game.score, grade, maxCombo: game.maxCombo, xp, ...metric,
+    hits: metric.hits || 0, correct: metric.correct || 0, solved: metric.solved || 0, pairs: metric.pairs || 0 });
+  const promoted = rec.rankAfter > rec.rankBefore;
+  const pctBefore = promoted ? 0 : rankPct(rec.xpBefore);
+  const pctAfter = rankPct(rec.xpAfter);
+  const next = RANKS[rec.rankAfter + 1];
+  const review = game.missed;
   const box = document.getElementById('gameDone');
-  box.innerHTML = `<div class="gr-hero g-${kind}">`
-    + `<div class="game-stars">${[0, 1, 2].map(k => `<span class="gstar${k < stars ? ' on' : ''}" style="animation-delay:${0.15 + k * 0.25}s">★</span>`).join('')}</div>`
-    + `<div class="big">${big}</div>`
-    + (record ? `<div class="gr-record new">🏆 新紀錄！</div>` : (best ? `<div class="gr-record">最佳紀錄 ${best.replace('🏆 ', '')}</div>` : ''))
+  box.innerHTML = `<div class="ops-report${failed ? ' failed' : ''}">`
+    + `<div class="rp-head"><span>${info.code} ・ ${info.en}</span><span class="rp-status">${failed ? 'MISSION FAILED' : 'MISSION COMPLETE'}</span></div>`
+    + `<div class="rp-main"><div class="rp-grade g-${grade}">${grade}</div><div class="rp-sum">`
+    +   `<div class="rp-title">${title}</div><div class="rp-score">${game.score}<small> 分</small></div>`
+    +   (rec.pos === 0 ? `<div class="rp-best">★ 個人新紀錄</div>` : rec.pos > 0 ? `<div class="rp-best dim">排行榜第 ${rec.pos + 1} 名</div>` : '')
+    + `</div></div>`
+    + `<div class="rp-stats">${stats.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>`
+    + `<div class="rp-xp">`
+    +   (promoted ? `<div class="rp-promo">${badgeSVG(rec.rankAfter)}<div><div class="dim small">PROMOTED ・ 晉升</div><b>${RANKS[rec.rankAfter].name}</b></div></div>` : '')
+    +   `<div class="rp-xp-row"><span>${RANKS[rec.rankAfter].name} <span class="dim">LV.${rec.rankAfter + 1}</span></span><b>+${rec.xp} XP</b></div>`
+    +   `<div class="xp-bar"><div id="rpXpFill" style="width:${(pctBefore * 100).toFixed(1)}%"></div></div>`
+    +   `<div class="rank-next">${next ? `距離「${next.name}」還差 ${next.xp - rec.xpAfter} XP` : '已達最高階級'}<span>${rec.xpAfter} XP</span></div>`
+    +   rec.finished.map(m => `<div class="rp-daily">✔ 每日任務完成：${m.text(m.n)}　+${DAILY_XP} XP</div>`).join('')
     + `</div>`
-    + `<div class="gr-stats">${stats.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>`
     + (review.length
-      ? `<div class="game-review"><div class="row-label" style="margin-top:4px">${reviewTitle}</div>`
+      ? `<div class="game-review"><div class="ops-label">需要複習</div>`
         + review.map(w => `<div class="hist-item"><div class="left"><b>${esc(w.en)}</b><span class="zh">${esc(w.zh)}</span></div>${sayBtn(w.en, true)}</div>`).join('')
         + `</div>`
-      : `<p class="gr-perfect">全部一次就答對，太厲害了！</p>`)
-    + `<button class="big-btn" id="gameAgain" type="button">再玩一局</button>`
-    + `<button class="big-btn" id="gameBackSetup" type="button" style="background:var(--paper);color:var(--ink)">換遊戲或換單字</button>`;
+      : `<p class="rp-perfect">零失誤，全部一次就答對。</p>`)
+    + `<button class="big-btn" id="gameAgain" type="button">再出一次任務</button>`
+    + `<button class="big-btn ghost" id="gameBackSetup" type="button">返回任務選單</button>`
+    + `</div>`;
   document.getElementById('gameStage').classList.add('hidden');
   document.getElementById('gameHud2').classList.add('hidden');
   document.getElementById('gameStats').innerHTML = '';
   box.classList.remove('hidden');
   document.getElementById('gameAgain').addEventListener('click', ()=> startGame());
   document.getElementById('gameBackSetup').addEventListener('click', ()=>{ updateGamePoolHint(); showScreen(gameSetupScreen); });
-  sfx(stars === 3 ? 'win' : stars === 2 ? 'good' : 'end');
-  if(stars === 3 || record) confetti();
+  setTimeout(()=>{ const f = document.getElementById('rpXpFill'); if(f) f.style.width = (pctAfter * 100).toFixed(1) + '%'; }, 450);
+  sfx(promoted || grade === 'S' ? 'levelup' : (grade === 'A' ? 'combo' : 'end'));
   try{ window.scrollTo(0, 0); }catch(e){}
 }
 
