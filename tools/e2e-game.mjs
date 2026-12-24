@@ -49,8 +49,15 @@ await page.click('#gameCatGrid .cat-tab[data-cat="pol-law"]'); await page.waitFo
 check(!(await page.isDisabled('#gameStartBtn')), '勾一組就能開始');
 
 console.log('\n【🎣 釣魚：警專單字】');
-await page.click('#gameStartBtn'); await page.waitForTimeout(400);
+await page.evaluate(()=>{ localStorage.removeItem('vocabQuiz:gameBest'); localStorage.removeItem('vocabQuiz:gameSound'); });
+await page.click('#gameStartBtn'); await page.waitForTimeout(200);
 check(await page.isVisible('#gameScreen') && await page.isVisible('#pond'), '進入釣魚畫面');
+check(await page.isVisible('#pondCount') && !(await page.evaluate(()=>game.started)), '開局先倒數 3、2、1');
+await page.evaluate(()=>document.querySelector('#pond .fish[data-ok]').click());
+check(await page.evaluate(()=>game.score === 0 && !game.q.locked), '倒數時點魚沒有作用');
+await page.waitForFunction(()=>game.started === true, null, {timeout:4000});
+check(!(await page.isVisible('#pondCount')), '倒數完開始');
+check(await page.locator('#gameDots .gdot').count() === 10, '上方有 10 個進度圓點');
 let st = await page.evaluate(()=>({ n: game.words.length, cats: [...new Set(game.words.map(w=>w.cat))],
   fish: document.querySelectorAll('#pond .fish').length, ok: document.querySelectorAll('#pond .fish[data-ok]').length,
   ask: document.getElementById('fishAsk').textContent, zh: game.q.w.zh, en: game.q.w.en,
@@ -75,8 +82,9 @@ check(await page.evaluate(()=>game.missed.length) === 1, '點錯的字記進「�
 await page.evaluate(()=>document.querySelector('#pond .fish[data-ok]').click()); await page.waitForTimeout(100);
 check((await page.textContent('#fishMsg')).includes('釣到了'), '點對的魚就釣起來');
 check(await page.evaluate(()=>game.score) > 0 && await page.evaluate(()=>game.got) === 0, '有加分，但點錯過的這題不算一次就答對');
-check(await page.locator('#pond .fish-line').count() === 1, '釣起時有釣線');
-await page.waitForTimeout(1150);
+check(await page.evaluate(()=>document.getElementById('fishHook').style.opacity === '0'), '釣起時釣線拉著魚（鉤子收起來）');
+check(await page.locator('#gameDots .gdot.meh').count() === 1, '點錯過才釣到的題目，圓點是黃色');
+await page.waitForTimeout(1300);
 check(await page.evaluate(()=>game.i) === 1, '釣到後自動換下一題');
 
 // 時間到
@@ -90,7 +98,7 @@ check(await page.evaluate(()=>game.i) === 2, '時間到之後換下一題');
 // 剩下的題目全部釣對
 for(let k = 0; k < 20 && await page.evaluate(()=>game.running); k++){
   await page.evaluate(()=>{ const f = document.querySelector('#pond .fish[data-ok]'); if(f) f.click(); });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(1300);
 }
 await page.waitForTimeout(200);
 check(await page.isVisible('#gameDone'), '玩完出現結算畫面');
@@ -98,9 +106,14 @@ const done1 = await page.textContent('#gameDone');
 check(done1.includes('釣到 8 / 10'), '結算寫出釣到幾條（8 / 10）');
 check(done1.includes('要再看看的字') && await page.locator('#gameDone .hist-item').count() === 2, '列出 2 個要再看看的字');
 check(!(await page.evaluate(()=>game.running)), '結算後遊戲停止');
+check(await page.locator('#gameDone .gstar.on').count() >= 1, '結算有星星');
+check(done1.includes('最多連續') && done1.includes('得分'), '結算列出得分、最多連續');
+check(done1.includes('新紀錄'), '第一次玩就是新紀錄');
+const best1 = await page.evaluate(()=>JSON.parse(localStorage.getItem('vocabQuiz:gameBest')||'{}'));
+check(best1.fish && best1.fish.score === await page.evaluate(()=>game.score), '最佳紀錄存在這台裝置');
 
 // 愛心用完提早結束
-await page.click('#gameAgain'); await page.waitForTimeout(300);
+await page.click('#gameAgain'); await page.waitForFunction(()=>game.started === true, null, {timeout:4000});
 for(let k = 0; k < 3; k++){
   await page.evaluate(()=>{ const f = [...document.querySelectorAll('#pond .fish')].find(f=>!f.dataset.ok && !f.classList.contains('wrong')); if(f) f.click(); });
   await page.waitForTimeout(80);
@@ -148,7 +161,7 @@ const mis = await page.evaluate(()=>{
   return [a,b];
 });
 await page.locator('.match-card').nth(mis[0]).click(); await page.locator('.match-card').nth(mis[1]).click();
-await page.waitForTimeout(100);
+await page.waitForTimeout(500);
 check(await page.locator('.match-card.nope').count() === 2, '配錯的兩張變紅');
 await page.locator('.match-card').nth(mis[0] === 0 ? 2 : 0).click().catch(()=>{});
 check(await page.locator('.match-card.open').count() === 2, '配錯的牌蓋回去之前不能翻第三張');
@@ -161,14 +174,17 @@ for(let k = 0; k < 6; k++){
   await page.waitForTimeout(60);
 }
 check(await page.locator('.match-card.done').count() === 12, '配對成功的牌留在桌上');
-await page.waitForTimeout(800);
+await page.waitForTimeout(1100);
 const done2 = await page.textContent('#gameDone');
-check(done2.includes('6 對全部配完') && done2.includes('翻了 7 次'), '結算寫出翻了幾次（7 次）');
+const triesStat = await page.evaluate(()=>[...document.querySelectorAll('#gameDone .gr-stats > div')].find(d=>d.textContent.includes('翻牌次數')).querySelector('b').textContent);
+check(done2.includes('6 對全部配完') && triesStat === '7', '結算寫出翻了幾次（7 次）');
 check(pairs.every(p=>done2.includes(p.en)), '結算列出這一局的 6 個字');
 check(await sw() <= 375, '配對翻牌在手機上沒有橫向捲動');
 
 console.log('\n【🔤 拼字】');
-await page.click('#gameBackSetup'); await page.click('[data-game="spell"]'); await page.waitForTimeout(100);
+await page.click('#gameBackSetup'); await page.waitForTimeout(100);
+check((await page.textContent('#gamePickRow [data-best="fish"]')).includes('🏆'), '設定頁的遊戲選項顯示最佳紀錄');
+await page.click('[data-game="spell"]'); await page.waitForTimeout(100);
 await page.click('#gameStartBtn'); await page.waitForTimeout(300);
 st = await page.evaluate(()=>({ words: game.words.map(w=>w.en), en: game.sp.w.en, zh: document.getElementById('spellZh').textContent,
   tiles: [...document.querySelectorAll('.tile')].map(t=>t.textContent).join('') }));
@@ -195,7 +211,9 @@ if(!palin){
 await spellIt(cur, false); await page.waitForTimeout(80);
 check((await page.textContent('#spellMsg')).includes('拼對了'), '拼對有提示');
 check(await page.evaluate(()=>game.got) === (palin ? 1 : 0), '拼錯過的字不算一次就拼對');
-await page.waitForTimeout(1200);
+const hasSent = await page.evaluate(()=>!!game.sp.w.sentence);
+if(hasSent) check((await page.textContent('#spellEx')).length > 5 && await page.locator('#spellEx mark').count() === 1, '拼對後秀出例句，單字標亮');
+await page.waitForTimeout(2000);
 check(await page.evaluate(()=>game.i) === 1, '拼對後換下一題');
 
 // 退一格、點格子放回、提示
@@ -217,7 +235,7 @@ await page.waitForTimeout(80);
 check((await page.textContent('#spellMsg')).includes('拼對了'), '用鍵盤打字也能拼');
 check(await page.evaluate(()=>game.got) === (palin ? 2 : 1), '用提示拼對仍算拼對');
 check(await page.evaluate(w=>game.missed.some(x=>x.en===w), cur), '用了提示的字列進要再看看的字');
-await page.waitForTimeout(1200);
+await page.waitForTimeout(2000);
 
 // 連錯兩次就公布答案
 cur = await page.evaluate(()=>game.sp.w.en);
@@ -225,17 +243,23 @@ if([...cur].reverse().join('') !== cur){
   await spellIt(cur, true); await page.waitForTimeout(900);
   await spellIt(cur, true); await page.waitForTimeout(100);
   check((await page.textContent('#spellMsg')).includes('答案是 ' + cur), '連錯兩次就公布答案');
-  await page.waitForTimeout(2100);
+  await page.waitForTimeout(2500);
   check(await page.evaluate(()=>game.i) === 3, '公布答案後換下一題');
 }
 check(await sw() <= 375, '拼字畫面在手機上沒有橫向捲動');
 for(let k = 0; k < 12 && await page.evaluate(()=>game.running); k++){
   cur = await page.evaluate(()=>game.sp && !game.sp.locked ? game.sp.w.en : null);
   if(cur) await spellIt(cur, false);
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(2000);
 }
 await page.waitForTimeout(200);
 check(await page.isVisible('#gameDone') && (await page.textContent('#gameDone')).includes('拼對'), '拼完出現結算');
+
+console.log('\n【音效開關】');
+await page.click('#gameSoundBtn');
+check((await page.textContent('#gameSoundBtn')).includes('🔇') && await page.evaluate(()=>localStorage.getItem('vocabQuiz:gameSound')) === 'off', '可以關掉音效，並記住設定');
+await page.click('#gameSoundBtn');
+check((await page.textContent('#gameSoundBtn')).includes('🔊'), '再按一次打開');
 
 console.log('\n【不計分】');
 check(await snap() === before, '玩了三個遊戲，錯題紀錄、測驗紀錄、熱力圖都沒有變');
