@@ -3926,7 +3926,7 @@
 {
 "en": "near",
 "zh": "靠近",
-"sentence": "No one can get ___ that pear on the table.",
+"sentence": "Please don't sit too ___ the TV.",
 "cat": "prepositions"
 },
 {
@@ -3956,7 +3956,7 @@
 {
 "en": "down",
 "zh": "向下",
-"sentence": "They rain ___ brown chocolate from the sky.",
+"sentence": "The sun goes ___ in the west.",
 "cat": "prepositions"
 },
 {
@@ -3974,7 +3974,7 @@
 {
 "en": "for",
 "zh": "為了",
-"sentence": "It needs a fork ___ the meal.",
+"sentence": "Thank you ___ your help.",
 "cat": "prepositions"
 },
 {
@@ -3986,13 +3986,13 @@
 {
 "en": "in",
 "zh": "在……裡",
-"sentence": "They sing ___ a room.",
+"sentence": "They sing ___ the school choir.",
 "cat": "prepositions"
 },
 {
 "en": "inside",
 "zh": "裡面",
-"sentence": "Shall he stay ___ the house or outside?",
+"sentence": "There is nothing ___ the box; it's empty.",
 "cat": "prepositions"
 },
 {
@@ -4034,7 +4034,7 @@
 {
 "en": "outside",
 "zh": "外面",
-"sentence": "Shall he stay inside or ___ the house?",
+"sentence": "It's too hot in here; let's go ___ for some fresh air.",
 "cat": "prepositions"
 },
 {
@@ -4100,7 +4100,7 @@
 {
 "en": "as",
 "zh": "當……時",
-"sentence": "You can find an eraser ___ you open it.",
+"sentence": "___ you can see, the classroom is very clean today.",
 "cat": "conjunctions"
 },
 {
@@ -4118,7 +4118,7 @@
 {
 "en": "though",
 "zh": "雖然",
-"sentence": "___ he missed the bus, he had no thought of being late.",
+"sentence": "___ it was raining, we still went hiking.",
 "cat": "conjunctions"
 },
 {
@@ -4190,13 +4190,13 @@
 {
 "en": "base",
 "zh": "基地",
-"sentence": "This baseball team has a ___ of its own.",
+"sentence": "The army built a new ___ near the coast.",
 "cat": "nouns"
 },
 {
 "en": "bell",
 "zh": "鐘",
-"sentence": "A ___ fell into the sea with a loud ring.",
+"sentence": "The old church ___ rang loudly on Sunday morning.",
 "cat": "nouns"
 },
 {
@@ -4268,13 +4268,13 @@
 {
 "en": "deal",
 "zh": "交易",
-"sentence": "It is a real good ___ , very cheap.",
+"sentence": "It is a really good ___ ; the price is very low.",
 "cat": "nouns"
 },
 {
 "en": "dream",
 "zh": "夢",
-"sentence": "There is an ice cream in its ___ .",
+"sentence": "I had a strange ___ last night while I was sleeping.",
 "cat": "nouns"
 },
 {
@@ -4298,13 +4298,13 @@
 {
 "en": "fact",
 "zh": "事實",
-"sentence": "No one knows the ___ of this factory.",
+"sentence": "In ___ , the test was easier than I thought.",
 "cat": "nouns"
 },
 {
 "en": "fire",
 "zh": "火",
-"sentence": "There is ___ on the wire circle.",
+"sentence": "Don't play with matches; you could start a ___ .",
 "cat": "nouns"
 },
 {
@@ -4352,7 +4352,7 @@
 {
 "en": "grass",
 "zh": "草",
-"sentence": "She puts the ___ in a glass.",
+"sentence": "Cows eat ___ on the farm.",
 "cat": "nouns"
 },
 {
@@ -4370,19 +4370,19 @@
 {
 "en": "habit",
 "zh": "習慣",
-"sentence": "She has a ___ of eating with her rabbit.",
+"sentence": "It is hard to break a bad ___ .",
 "cat": "nouns"
 },
 {
 "en": "heat",
 "zh": "高溫",
-"sentence": "You can feel the ___ below the seat.",
+"sentence": "Many people can't stand the summer ___ in Taiwan.",
 "cat": "nouns"
 },
 {
 "en": "honey",
 "zh": "蜂蜜",
-"sentence": "No money! No ___ !",
+"sentence": "Bees make ___ from flowers.",
 "cat": "nouns"
 },
 {
@@ -4418,7 +4418,7 @@
 {
 "en": "leader",
 "zh": "領袖",
-"sentence": "She is a cheerleader and the class ___ .",
+"sentence": "He is the ___ of our team.",
 "cat": "nouns"
 },
 {
@@ -4520,13 +4520,13 @@
 {
 "en": "rule",
 "zh": "規則",
-"sentence": "It is a ___ that a mule can't enter.",
+"sentence": "It is a school ___ that students can't use phones in class.",
 "cat": "nouns"
 },
 {
 "en": "sale",
 "zh": "特價；出售",
-"sentence": "This whale is on ___ at a low price.",
+"sentence": "These shoes are on ___ at half price.",
 "cat": "nouns"
 },
 {
@@ -4538,7 +4538,7 @@
 {
 "en": "seat",
 "zh": "座位",
-"sentence": "You can feel the heat below the ___ .",
+"sentence": "Please take a ___ ; the doctor will see you soon.",
 "cat": "nouns"
 },
 {
@@ -4550,7 +4550,7 @@
 {
 "en": "sentence",
 "zh": "句子",
-"sentence": "He wrote a ___ on her fence.",
+"sentence": "Please make a ___ with the new word.",
 "cat": "nouns"
 },
 {
@@ -4568,7 +4568,7 @@
 {
 "en": "sight",
 "zh": "景色",
-"sentence": "The ___ on the right is good.",
+"sentence": "The sunset over the sea was a beautiful ___ .",
 "cat": "nouns"
 },
 {
@@ -4592,13 +4592,13 @@
 {
 "en": "ticket",
 "zh": "票",
-"sentence": "He uses his jacket to buy a ___ .",
+"sentence": "You need a ___ to get into the concert.",
 "cat": "nouns"
 },
 {
 "en": "tool",
 "zh": "工具",
-"sentence": "These two ___ s are fools.",
+"sentence": "You need the right ___ to fix a bike.",
 "cat": "nouns"
 },
 {
@@ -4616,7 +4616,7 @@
 {
 "en": "trick",
 "zh": "詭計",
-"sentence": "The brick is a ___ .",
+"sentence": "The magician showed us a card ___ .",
 "cat": "nouns"
 },
 {
@@ -4628,7 +4628,7 @@
 {
 "en": "memory",
 "zh": "記憶",
-"sentence": "He has good ___ of history.",
+"sentence": "I have a happy ___ of my first day at school.",
 "cat": "nouns"
 },
 {
@@ -4646,7 +4646,7 @@
 {
 "en": "word",
 "zh": "文字",
-"sentence": "___ s travel around the world.",
+"sentence": "Look up the new ___ in the dictionary.",
 "cat": "nouns"
 },
 {
@@ -6098,43 +6098,43 @@
 {
 "en": "absent",
 "zh": "缺席的",
-"sentence": "He is ___ . So, he sent me a card and a cake.",
+"sentence": "He was ___ from school today because he had a fever.",
 "cat": "adjectives3"
 },
 {
 "en": "blank",
 "zh": "空白的",
-"sentence": "It wrote on this ___ blanket.",
+"sentence": "He gave me a ___ check, so I can write in any amount I like.",
 "cat": "adjectives3"
 },
 {
 "en": "besides",
-"zh": "此外",
-"sentence": "___ , there is a snake inside the house.",
+"zh": "此外；除了…之外",
+"sentence": "Nobody ___ Tom knew the answer, so the teacher smiled at him.",
 "cat": "adverbs3"
 },
 {
 "en": "therefore",
 "zh": "所以",
-"sentence": "There are women in the house. ___ , he went out for some peace.",
+"sentence": "He is only fifteen and ___ is not allowed to drive a car.",
 "cat": "adverbs3"
 },
 {
 "en": "actually",
 "zh": "實際上",
-"sentence": "___ , he is usually late.",
+"sentence": "I thought the movie would be boring, but ___ it was a lot of fun.",
 "cat": "adverbs3"
 },
 {
 "en": "altogether",
-"zh": "總而言之",
-"sentence": "___ , we need to work together.",
+"zh": "總共；總而言之",
+"sentence": "There are thirty-five students in our class ___ .",
 "cat": "adverbs3"
 },
 {
 "en": "especially",
 "zh": "尤其",
-"sentence": "They are special, their talk ___ .",
+"sentence": "Taiwan is hot in summer, ___ in July and August.",
 "cat": "adverbs3"
 },
 {
@@ -6152,7 +6152,7 @@
 {
 "en": "nearly",
 "zh": "幾乎",
-"sentence": "No one can get near that pear. They are ___ crazy.",
+"sentence": "It's ___ midnight, so you should go to bed.",
 "cat": "adverbs3"
 },
 {
@@ -6163,32 +6163,32 @@
 },
 {
 "en": "rather",
-"zh": "相當",
-"sentence": "These two rats are ___ large.",
+"zh": "相當；寧願",
+"sentence": "I would ___ stay home than go out in this rain.",
 "cat": "adverbs3"
 },
 {
 "en": "alike",
 "zh": "相像的",
-"sentence": "She likes her rabbit. They are ___ .",
+"sentence": "The twins look so ___ that I can't tell them apart.",
 "cat": "adverbs3"
 },
 {
 "en": "aloud",
 "zh": "大聲地",
-"sentence": "It cries ___ at the cloud.",
+"sentence": "Read it ___ , not in your head.",
 "cat": "adverbs3"
 },
 {
 "en": "everywhere",
 "zh": "無論何處",
-"sentence": "We welcome people from ___ and anywhere.",
+"sentence": "There were people ___ ; the whole street was full.",
 "cat": "adverbs3"
 },
 {
 "en": "anywhere",
 "zh": "任何地方",
-"sentence": "We welcome people from everywhere and ___ .",
+"sentence": "There isn't a convenience store ___ in this small village.",
 "cat": "adverbs3"
 },
 {
@@ -6253,8 +6253,8 @@
 },
 {
 "en": "electric",
-"zh": "令人震驚的",
-"sentence": "The last minute of the game was ___ ; everybody jumped up.",
+"zh": "電的；令人興奮的",
+"sentence": "Our ___ bill is high in summer because we use the air conditioner a lot.",
 "cat": "adjectives3"
 },
 {
@@ -6289,7 +6289,7 @@
 },
 {
 "en": "formal",
-"zh": "拘謹的",
+"zh": "拘謹的；正式的",
 "sentence": "His letter was too ___ ; it sounded cold.",
 "cat": "adjectives3"
 },
@@ -6463,7 +6463,7 @@
 },
 {
 "en": "regular",
-"zh": "正常的",
+"zh": "正常的；規律的",
 "sentence": "Please come at the ___ time, seven o'clock.",
 "cat": "adjectives3"
 },
@@ -6571,7 +6571,7 @@
 },
 {
 "en": "wild",
-"zh": "野蠻的",
+"zh": "野蠻的；野生的",
 "sentence": "Do not feed the ___ monkeys on the mountain.",
 "cat": "adjectives3"
 },
@@ -6872,7 +6872,7 @@
 {
 "en": "beat",
 "zh": "打敗",
-"sentence": "Our school did ___ the champions in the final game.",
+"sentence": "Our school hopes to ___ the champions in the final game.",
 "cat": "verbs4"
 },
 {
@@ -7172,7 +7172,7 @@
 {
 "en": "concern",
 "zh": "掛念",
-"sentence": "Your low grades did ___ your parents a great deal.",
+"sentence": "Your low grades ___ your parents a great deal.",
 "cat": "verbs4"
 },
 {
@@ -7448,7 +7448,7 @@
 {
 "en": "ruin",
 "zh": "毀壞",
-"sentence": "A sudden storm did ___ the whole harvest.",
+"sentence": "A sudden storm could ___ the whole harvest.",
 "cat": "verbs4"
 },
 {
