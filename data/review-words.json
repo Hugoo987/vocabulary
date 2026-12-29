@@ -175,7 +175,7 @@
 },
 {
 "en": "parent",
-"zh": "雙親",
+"zh": "父親或母親；家長",
 "sentence": "Each ___ signed the school permission form.",
 "cat": "family"
 },
@@ -469,7 +469,7 @@
 },
 {
 "en": "several",
-"zh": "數次",
+"zh": "數個的；好幾個的",
 "sentence": "I have visited Japan ___ times over the years.",
 "cat": "numbers"
 },
@@ -626,7 +626,7 @@
 {
 "en": "may",
 "zh": "五月",
-"sentence": "Summer vacation usually starts right after ___ .",
+"sentence": "In Taiwan, Labor Day is on the first day of ___ .",
 "cat": "time"
 },
 {
@@ -902,7 +902,7 @@
 {
 "en": "pear",
 "zh": "洋梨",
-"sentence": "No one can reach that big green ___ on the desk.",
+"sentence": "No one can reach that big green ___ at the top of the tree.",
 "cat": "food"
 },
 {
@@ -1202,7 +1202,7 @@
 {
 "en": "moon cake",
 "zh": "月餅",
-"sentence": "He ate a ___ while watching the full moon at the festival.",
+"sentence": "He shared a sweet ___ with his family at the Mid-Autumn Festival.",
 "cat": "food"
 },
 {
@@ -1724,7 +1724,7 @@
 {
 "en": "roller skate",
 "zh": "輪式溜冰",
-"sentence": "___ is like ice skating, but on wheels.",
+"sentence": "A ___ is like an ice skate, but it has wheels.",
 "cat": "sports"
 },
 {
@@ -2329,7 +2329,7 @@
 },
 {
 "en": "class leader",
-"zh": "班級領導人",
+"zh": "班長",
 "sentence": "The ___ helps the teacher manage the whole class.",
 "cat": "school"
 },
@@ -2792,7 +2792,7 @@
 {
 "en": "fire station",
 "zh": "消防局",
-"sentence": "The fire trucks rushed out of the ___ .",
+"sentence": "The trucks rushed out of the ___ with their sirens on.",
 "cat": "buildings"
 },
 {
@@ -2929,7 +2929,7 @@
 },
 {
 "en": "transportation",
-"zh": "大眾運輸",
+"zh": "交通運輸",
 "sentence": "Buses and trains are types of public ___ .",
 "cat": "transport"
 },
@@ -3020,7 +3020,7 @@
 {
 "en": "train station",
 "zh": "火車站",
-"sentence": "He waits for the train at the ___ .",
+"sentence": "Buy your ticket at the ___ before you get on the express.",
 "cat": "transport"
 },
 {
@@ -3049,7 +3049,7 @@
 },
 {
 "en": "railway",
-"zh": "鐵軌",
+"zh": "鐵路",
 "sentence": "The train runs along the ___ .",
 "cat": "transport"
 },
@@ -3338,7 +3338,7 @@
 {
 "en": "Moon Festival",
 "zh": "中秋節",
-"sentence": "We eat mooncakes and look at the moon on ___ .",
+"sentence": "Many families have barbecues outdoors on ___ .",
 "cat": "holidays"
 },
 {
@@ -3427,7 +3427,7 @@
 },
 {
 "en": "boss",
-"zh": "老板",
+"zh": "老闆",
 "sentence": "The ___ leads the whole company.",
 "cat": "occupations"
 },
@@ -3752,7 +3752,7 @@
 {
 "en": "star",
 "zh": "星",
-"sentence": "We can see many a ___ in the night sky.",
+"sentence": "Look! A shooting ___ just flew across the night sky.",
 "cat": "geography"
 },
 {
@@ -4046,7 +4046,7 @@
 {
 "en": "since",
 "zh": "自……以來",
-"sentence": "They started singing ___ yesterday.",
+"sentence": "We have lived in this town ___ 2015.",
 "cat": "prepositions"
 },
 {
@@ -4129,7 +4129,7 @@
 },
 {
 "en": "if",
-"zh": "即使",
+"zh": "如果",
 "sentence": "I'll go even ___ it rains.",
 "cat": "conjunctions"
 },
@@ -4574,7 +4574,7 @@
 {
 "en": "space",
 "zh": "太空",
-"sentence": "She saw a face in the ___ .",
+"sentence": "The astronaut's face lit up when she saw the Earth from ___ .",
 "cat": "nouns"
 },
 {
@@ -4622,7 +4622,7 @@
 {
 "en": "trouble",
 "zh": "麻煩",
-"sentence": "You are in double ___ s now.",
+"sentence": "You are in double ___ now.",
 "cat": "nouns"
 },
 {

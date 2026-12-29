@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>單字大挑戰 v40 · 形容詞・人物・副詞・動詞・警專</title>
+<title>單字大挑戰 v41 · 形容詞・人物・副詞・動詞・警專</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -1035,10 +1035,10 @@
 </head>
 <body>
 <div class="binder">
-  <div class="top-banner">✅ 這是最新版 v40 ｜ 其他形容詞・人物・其他副詞・其他動詞 ｜ 236 字 ＋ 警專 2725 字</div>
+  <div class="top-banner">✅ 這是最新版 v41 ｜ 其他形容詞・人物・其他副詞・其他動詞 ｜ 236 字 ＋ 警專 2725 字</div>
   <div class="masthead">
     <h1>單字大挑戰</h1>
-    <div class="sub">進階 800 單字 · 形容詞・人物・副詞・動詞 <span class="ver-badge">v40</span></div>
+    <div class="sub">進階 800 單字 · 形容詞・人物・副詞・動詞 <span class="ver-badge">v41</span></div>
   </div>
 
   <!-- BOOT：題庫是分開的檔案，載入完成前先顯示這張 -->
@@ -1685,7 +1685,7 @@ const WORDS = {
     ["fantastic","極好的","Your painting is ___ ; I want one just like it."],
     ["fair","晴朗的","The sky is ___ today, so let us go hiking."],
     ["fashionable","流行的","That short jacket is very ___ among young people."],
-    ["formal","拘謹的","His letter was too ___ ; it sounded cold."],
+    ["formal","拘謹的；正式的","His letter was too ___ ; it sounded cold."],
     ["former","前任的","Our ___ teacher came back to visit the school."],
     ["general","一般的","The ___ idea is good, but the details need work."],
     ["homesick","想家的","After a week at camp, the boy felt ___ ."],
@@ -1714,7 +1714,7 @@ const WORDS = {
     ["primary","首要的","Our ___ goal is to keep everyone safe."],
     ["private","私人的","This is a ___ road; cars may not enter."],
     ["rare","罕見的","Snow is ___ in the south of Taiwan."],
-    ["regular","正常的","Please come at the ___ time, seven o'clock."],
+    ["regular","正常的；規律的","Please come at the ___ time, seven o'clock."],
     ["responsible","負責任的","A ___ student hands in homework on time."],
     ["secondary","中等的","My cousin will enter a ___ school next year."],
     ["silent","沉默的","The whole room went ___ when he walked in."],
@@ -1732,7 +1732,7 @@ const WORDS = {
     ["valuable","值錢的","That old painting is very ___ now."],
     ["social","社會的","The class studies ___ problems such as poverty."],
     ["whole","整個的","He ate the ___ pizza by himself."],
-    ["wild","野蠻的","Do not feed the ___ monkeys on the mountain."]
+    ["wild","野蠻的；野生的","Do not feed the ___ monkeys on the mountain."]
   ],
   people: [
     ["adult","成年人","This ticket is for an ___ , not for a child."],
@@ -1756,7 +1756,7 @@ const WORDS = {
     ["besides","此外","___ , there is a snake inside the house."],
     ["therefore","所以","There are women in the house. ___ , he went out for some peace."],
     ["actually","實際上","___ , he is usually late."],
-    ["altogether","總而言之","___ , we need to work together."],
+    ["altogether","總而言之；總共","___ , we need to work together."],
     ["especially","尤其","They are special, their talk ___ ."],
     ["even","甚至","He can't ___ use the oven."],
     ["hardly","幾乎不","He ___ takes any rest from his hard work."],
@@ -1933,7 +1933,7 @@ const ALL_TYPES = ['en2zh','zh2en','cloze'];
 // 載入 bank/bank.<內容雜湊>.json。檔名帶雜湊 → 內容沒變就吃快取；
 // 改程式碼時學生只需要重新下載很小的 index.html。
 // 來源檔在 data/，改完跑 `npm run build`。
-const BANK_FILE = 'bank/bank.b7fdda83fa.json';
+const BANK_FILE = 'bank/bank.d28a91e6f8.json';
 const BANK_CACHE_KEY = 'vocabQuiz:bank';
 let REVIEW_WORDS = [];          // 總複習題庫（教過的全部）
 let ALT_SENTENCES = {};         // 每個字的第二、三句例句
@@ -5714,6 +5714,8 @@ function filledSentence(sentence, en){
   // The bank writes "___ ," to keep the blank clear; once the word is back in
   // place that space before the punctuation looks wrong.
   return (src.slice(0, m.index) + '\u0000' + word + '\u0000' + src.slice(m.index + m[0].length))
+    // "two ___ s long" marks a plural: glue the s back on ("two hours long").
+    .replace(/\u0000 s(?![A-Za-z])/g, 's\u0000')
     .replace(/\s+([,.!?;:])/g, '$1');
 }
 // ...and render it with the word marked, without letting the word's own text

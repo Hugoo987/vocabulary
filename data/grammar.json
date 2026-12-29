@@ -134,7 +134,7 @@
      "questions":[
        {"type":"phrase","stem":"起床","options":["get up","give up","grow up","put up"],"answer":"get up","why":"get up＝起床；give up＝放棄；grow up＝長大。"},
        {"type":"mc","stem":"She ___ at five to catch the first train.","options":["gets up","gives up","looks up","grows up"],"answer":"gets up","why":"為了趕第一班車而早起。"},
-       {"type":"error","parts":["I","get up","very late","in yesterday."],"answerIndex":3,"fix":"yesterday","why":"yesterday 前面不加 in，直接說 yesterday。"}
+       {"type":"error","parts":["I","get up","very late","yesterday."],"answerIndex":1,"fix":"got up","why":"yesterday 是過去的時間，get up 要用過去式 got up。"}
      ]},
     {"id":"p-turn-on","en":"turn on","zh":"打開（電器）",
      "note":"相反是 turn off。開電視、燈、電腦用 turn on，不用 open。",
